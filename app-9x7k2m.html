@@ -1,0 +1,3837 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>システム監査技術者試験（AU）午前Ⅱ 対策学習アプリ</title>
+  <style>
+    :root {
+      --bg-body: #f4f6f9;
+      --bg-card: #ffffff;
+      --bg-sub: #f8fafc;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-light: #eff6ff;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --badge-year-bg: #e0e7ff;
+      --badge-year-text: #3730a3;
+      --badge-no-bg: #f1f5f9;
+      --badge-no-text: #334155;
+      --shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      --radius: 10px;
+    }
+
+    body.dark-mode {
+      --bg-body: #0f172a;
+      --bg-card: #1e293b;
+      --bg-sub: #0f172a;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-color: #334155;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-light: #1e3a8a;
+      --success: #22c55e;
+      --success-bg: #14532d;
+      --danger: #ef4444;
+      --danger-bg: #7f1d1d;
+      --warning: #f59e0b;
+      --warning-bg: #78350f;
+      --badge-year-bg: #312e81;
+      --badge-year-text: #c7d2fe;
+      --badge-no-bg: #334155;
+      --badge-no-text: #e2e8f0;
+      --shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.65;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    header {
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border-color);
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow);
+    }
+
+    .header-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .app-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.9rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      padding: 7px 14px;
+      font-weight: 600;
+      transition: all 0.15s;
+    }
+
+    button:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    button.primary {
+      background-color: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    button.primary:hover {
+      background-color: var(--primary-hover);
+      color: #ffffff;
+    }
+
+    button.danger {
+      color: var(--danger);
+      border-color: var(--danger);
+    }
+
+    button.danger:hover {
+      background-color: var(--danger-bg);
+    }
+
+    button.active-tab {
+      background-color: var(--primary-light);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    main {
+      max-width: 980px;
+      margin: 24px auto;
+      padding: 0 16px 60px;
+    }
+
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      margin-bottom: 14px;
+      border-left: 4px solid var(--primary);
+      padding-left: 10px;
+    }
+
+    h3 {
+      font-size: 1.02rem;
+      margin-bottom: 10px;
+    }
+
+    /* Dashboard Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .stat-box {
+      background-color: var(--bg-sub);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Filter & Mode Controls */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+      align-items: flex-end;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 180px;
+      flex: 1;
+    }
+
+    label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    select, input[type="text"], textarea {
+      padding: 9px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-sub);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    .mode-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .mode-card {
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 16px;
+      background-color: var(--bg-sub);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .mode-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Quiz View */
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .category-tag {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary);
+      background-color: var(--primary-light);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .timer-badge {
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 4px 12px;
+      border-radius: 6px;
+      background-color: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    .question-text {
+      font-size: 1.06rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      white-space: pre-wrap;
+    }
+
+    /* Exam Year & Question No Badges right below question text */
+    .question-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      padding: 8px 12px;
+      background-color: var(--bg-sub);
+      border-left: 3px solid var(--primary);
+      border-radius: 4px;
+      font-size: 0.84rem;
+    }
+
+    .meta-badge-year {
+      background-color: var(--badge-year-bg);
+      color: var(--badge-year-text);
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 4px;
+    }
+
+    .meta-badge-no {
+      background-color: var(--badge-no-bg);
+      color: var(--badge-no-text);
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 4px;
+      border: 1px solid var(--border-color);
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .option-btn {
+      text-align: left;
+      padding: 13px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-sub);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background-color: var(--primary-light);
+      color: var(--text-main);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-symbol {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .option-btn.correct {
+      background-color: var(--success-bg);
+      border-color: var(--success);
+      color: var(--text-main);
+    }
+
+    .option-btn.correct .option-symbol {
+      background-color: var(--success);
+      color: #fff;
+      border-color: var(--success);
+    }
+
+    .option-btn.incorrect {
+      background-color: var(--danger-bg);
+      border-color: var(--danger);
+      color: var(--text-main);
+    }
+
+    .option-btn.incorrect .option-symbol {
+      background-color: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+
+    /* Explanation Box */
+    .explanation-box {
+      display: none;
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 8px;
+      background-color: var(--bg-sub);
+      border: 1px solid var(--border-color);
+    }
+
+    .explanation-box.visible {
+      display: block;
+    }
+
+    .result-banner {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      padding: 8px 12px;
+      border-radius: 6px;
+    }
+
+    .result-banner.is-correct {
+      background-color: var(--success-bg);
+      color: var(--success);
+    }
+
+    .result-banner.is-wrong {
+      background-color: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .choice-explanations {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .choice-exp-item {
+      font-size: 0.9rem;
+      padding: 8px 10px;
+      border-radius: 6px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+    }
+
+    .info-block {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 6px;
+      background-color: var(--bg-card);
+      border-left: 4px solid var(--primary);
+      font-size: 0.9rem;
+    }
+
+    .info-block.terms-block {
+      border-left-color: var(--warning);
+    }
+
+    .info-block-title {
+      font-weight: 700;
+      margin-bottom: 6px;
+      font-size: 0.92rem;
+    }
+
+    .term-item {
+      margin-bottom: 6px;
+    }
+
+    .term-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .memo-area {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .quiz-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Database List */
+    .db-item {
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 14px;
+      background-color: var(--bg-sub);
+    }
+
+    .db-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .shortcut-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+      text-align: right;
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 10px;
+      background-color: var(--border-color);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background-color: var(--primary);
+      transition: width 0.3s;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="app-title">🛡️ システム監査技術者（AU）午前Ⅱ 対策アプリ</div>
+    <div class="nav-buttons">
+      <button id="nav-dashboard" class="active-tab" onclick="switchView('dashboard')">ダッシュボード</button>
+      <button id="nav-database" onclick="switchView('database')">問題一覧・用語検索</button>
+      <button onclick="toggleDarkMode()" title="ダークモード切替">🌓 表示切替</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- 1. ダッシュボード画面 -->
+  <section id="view-dashboard" class="view-section active">
+    <div class="card">
+      <h2>学習サマリー</h2>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-value" id="stat-total-q">0</div>
+          <div class="stat-label">収録問題数</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" id="stat-answered">0</div>
+          <div class="stat-label">演習済み問題数</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" id="stat-accuracy">0%</div>
+          <div class="stat-label">通算正答率</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" id="stat-review-count">0</div>
+          <div class="stat-label">要復習・誤答ストック</div>
+        </div>
+      </div>
+      <div id="category-progress-container"></div>
+    </div>
+
+    <div class="card">
+      <h2>演習条件の絞り込み</h2>
+      <div class="filter-row">
+        <div class="form-group">
+          <label for="filter-category">出題分野</label>
+          <select id="filter-category">
+            <option value="ALL">すべての分野</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="filter-year">掲載年度</label>
+          <select id="filter-year">
+            <option value="ALL">すべての年度</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="mode-cards">
+        <div class="mode-card">
+          <div>
+            <h3>🎯 分野・年度別 演習モード</h3>
+            <p>選択した条件の問題をランダム順（選択肢も毎回シャッフル）で1問ずつ解説を確認しながら演習します。</p>
+          </div>
+          <button class="primary" onclick="startQuiz('practice')">演習を開始する</button>
+        </div>
+
+        <div class="mode-card">
+          <div>
+            <h3>⏱️ 本番形式 模擬試験モード</h3>
+            <p>制限時間付き（1問あたり1.6分換算・合格ライン60%）で実戦演習を行います。終了後に結果判定を表示します。</p>
+          </div>
+          <button class="primary" onclick="startQuiz('exam')">模擬試験を開始する</button>
+        </div>
+
+        <div class="mode-card">
+          <div>
+            <h3>🔁 弱点克服・要復習モード</h3>
+            <p>直近で不正解だった問題、または「要復習」にチェックを入れた問題だけを抽出して集中的に解き直します。</p>
+          </div>
+          <button class="primary" onclick="startQuiz('review')">弱点問題を復習する</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <span style="font-size:0.86rem; color:var(--text-muted);">学習履歴・要復習チェック・マイメモはこのブラウザのLocalStorageに自動保存されます。</span>
+      <button class="danger" onclick="resetProgress()">学習履歴をリセット</button>
+    </div>
+  </section>
+
+  <!-- 2. 問題演習画面 -->
+  <section id="view-quiz" class="view-section">
+    <div class="card">
+      <div class="quiz-header">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span class="category-tag" id="quiz-category">分野名</span>
+          <span style="font-weight:700; font-size:0.92rem;" id="quiz-progress-text">問題 1 / 10</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span class="timer-badge" id="quiz-timer" style="display:none;">残り 16:00</span>
+          <button onclick="exitQuiz()">中断して戻る</button>
+        </div>
+      </div>
+
+      <!-- 問題文 -->
+      <div class="question-text" id="quiz-question-text">ここに問題文が表示されます。</div>
+
+      <!-- 問題文直下：掲載年度と問題番号の表記枠 -->
+      <div class="question-meta-bar" id="quiz-meta-bar">
+        <span class="meta-badge-year" id="quiz-exam-year">掲載年度：-</span>
+        <span class="meta-badge-no" id="quiz-question-no">問題番号：-</span>
+      </div>
+
+      <!-- 4択選択肢（毎回ランダムシャッフル） -->
+      <div class="options-list" id="quiz-options-list"></div>
+
+      <!-- 回答後の詳細解説・出典・用語補足 -->
+      <div class="explanation-box" id="quiz-explanation-box">
+        <div class="result-banner" id="quiz-result-banner"></div>
+
+        <h3>選択肢ごとの解説（シャッフル後の記号に対応）</h3>
+        <div class="choice-explanations" id="quiz-choice-explanations"></div>
+
+        <div class="info-block">
+          <div class="info-block-title">📚 出典・根拠基準</div>
+          <div id="quiz-source-text"></div>
+        </div>
+
+        <div class="info-block terms-block">
+          <div class="info-block-title">💡 重要用語の補足解説</div>
+          <div id="quiz-terms-list"></div>
+        </div>
+
+        <div class="memo-area">
+          <label for="quiz-memo-input">📝 マイ学習メモ（自動保存）</label>
+          <textarea id="quiz-memo-input" rows="2" placeholder="自分なりの覚え方やひっかけポイントをメモできます..." oninput="saveCurrentMemo()"></textarea>
+        </div>
+      </div>
+
+      <div class="quiz-footer">
+        <label style="display:flex; align-items:center; gap:6px; cursor:pointer; color:var(--text-main);">
+          <input type="checkbox" id="quiz-review-checkbox" onchange="toggleReviewFlag()">
+          この問題を「要復習」にマークする
+        </label>
+        <button class="primary" id="quiz-next-btn" onclick="nextQuestion()" style="display:none;">次の問題へ ➔</button>
+      </div>
+      <div class="shortcut-hint">キーボード操作：[1]〜[4] 選択肢を選ぶ ／ [Enter] 次の問題へ</div>
+    </div>
+  </section>
+
+  <!-- 3. 模擬試験・演習結果画面 -->
+  <section id="view-result" class="view-section">
+    <div class="card">
+      <h2>演習・模擬試験 結果レポート</h2>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-value" id="res-score">0 / 0</div>
+          <div class="stat-label">正答数</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" id="res-rate">0%</div>
+          <div class="stat-label">正答率（合格基準 60%）</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" id="res-judge">-</div>
+          <div class="stat-label">判定</div>
+        </div>
+      </div>
+      <div id="res-detail-list"></div>
+      <div style="margin-top:20px; display:flex; gap:10px;">
+        <button class="primary" onclick="switchView('dashboard')">ダッシュボードへ戻る</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 問題一覧・用語データベース画面 -->
+  <section id="view-database" class="view-section">
+    <div class="card">
+      <h2>収録問題一覧・出典・用語検索</h2>
+      <div class="filter-row">
+        <div class="form-group">
+          <label for="db-search-input">キーワード検索（問題文・出典・重要用語）</label>
+          <input type="text" id="db-search-input" placeholder="例：独立性、SBOM、サンプリング、J-SOX..." oninput="renderDatabase()">
+        </div>
+        <div class="form-group">
+          <label for="db-filter-category">分野フィルタ</label>
+          <select id="db-filter-category" onchange="renderDatabase()">
+            <option value="ALL">すべての分野</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="db-filter-year">掲載年度フィルタ</label>
+          <select id="db-filter-year" onchange="renderDatabase()">
+            <option value="ALL">すべての年度</option>
+          </select>
+        </div>
+      </div>
+      <div id="db-list-container"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+/**
+ * システム監査技術者試験（AU）午前Ⅱ 問題データ
+ * - examYear: 掲載年度（例: "令和5年度秋期"）
+ * - questionNo: 問題番号（公式番号と照合が必要なものは明記）
+ * - choices: シャッフル対象となる選択肢配列（isCorrect: true が正解）
+ * - source: 出典・根拠基準
+ * - terms: 重要用語の補足解説配列
+ */
+const QUESTIONS = [
+  {
+    id: "AU-001",
+    category: "システム監査基準・管理基準",
+    examYear: "令和5年度秋期",
+    questionNo: "午前Ⅱ 問1（要確認・過去問ベース）",
+    question: "「システム監査基準（令和5年改訂）」において、システム監査人の独立性と客観性に関する記述として、最も適切なものはどれか。",
+    choices: [
+      {
+        text: "システム監査人は、監査対象となる情報システムの企画・開発・運用・保守などの業務から独立していなければならないが、組織上の身分が監査対象部門に属していても、精神的態度が公正であれば外観上の独立性は問われない。",
+        isCorrect: false,
+        explanation: "誤りです。システム監査人には「精神的独立性（客観性）」だけでなく、第三者から見ても独立していると認められる「外観上の独立性」の双方が求められます。"
+      },
+      {
+        text: "システム監査人は、監査対象から独立した立場にあるだけでなく、監査の実施に当たって偏見や予断を持たず、公正不偏な判断を行うという客観性を保持しなければならない。",
+        isCorrect: true,
+        explanation: "正解です。令和5年改訂「システム監査基準」の基準1（独立性と客観性）の趣旨に合致する記述です。"
+      },
+      {
+        text: "システム監査人が過去に設計・開発したシステムであっても、稼働開始から1年以上経過していれば、同一の監査人が当該システムの有効性監査を実施してよい。",
+        isCorrect: false,
+        explanation: "誤りです。自ら設計・開発に関与したシステムを監査することは自己点検となり、独立性・客観性を損なうため認められません。"
+      },
+      {
+        text: "外部の専門家をシステム監査の補助者として活用する場合、秘密保持契約を締結すれば、当該専門家の独立性や客観性を確認する必要はない。",
+        isCorrect: false,
+        explanation: "誤りです。外部専門家を活用する場合であっても、監査人はその専門家の能力だけでなく独立性・客観性を評価・確認する必要があります。"
+      }
+    ],
+    source: "経済産業省「システム監査基準（令和5年4月改訂）」基準1 独立性と客観性 ／ IPA システム監査技術者試験 午前Ⅱ 過去問ベース",
+    terms: [
+      { term: "精神的独立性と外観上の独立性", desc: "精神的独立性は公正不偏の態度を保つこと、外観上の独立性は利害関係などによって第三者から独立性を疑われる立場にないことを指します。" },
+      { term: "客観性（Objectivity）", desc: "監査人が事実に基づき公正な判断を行い、他者の影響や自己の利害によって判断を歪めない精神的態度のことです。" }
+    ]
+  },
+  {
+    id: "AU-002",
+    category: "システム監査基準・管理基準",
+    examYear: "令和5年度秋期",
+    questionNo: "午前Ⅱ 問2（要確認・過去問ベース）",
+    question: "「システム監査基準（令和5年改訂）」における「アシュアランス業務」と「アドバイザリー業務」に関する記述として、適切なものはどれか。",
+    choices: [
+      {
+        text: "アシュアランス業務では、保証の程度に応じて合理的保証業務と限定的保証業務に区分されるが、いずれも監査対象主体自らが改善計画を策定・実施する責任を負う点に変わりはない。",
+        isCorrect: true,
+        explanation: "正解です。アシュアランス業務は保証を付与する業務であり、改善の実施責任はあくまで監査対象主体（経営者・管理責任者）側にあります。"
+      },
+      {
+        text: "アドバイザリー業務を実施する場合、システム監査人は監査対象部門の業務執行責任の一部を引き受けることで、実効性の高い助言を行わなければならない。",
+        isCorrect: false,
+        explanation: "誤りです。アドバイザリー業務であっても、業務執行や意思決定の責任を監査人が引き受けてはなりません（独立性の喪失につながります）。"
+      },
+      {
+        text: "システム監査基準では、アシュアランス業務のみをシステム監査の対象として定義しており、アドバイザリー業務はシステム監査人の業務範囲から除外されている。",
+        isCorrect: false,
+        explanation: "誤りです。令和5年改訂のシステム監査基準では、従来の保証型（アシュアランス業務）に加え、助言型（アドバイザリー業務）も明確に位置づけられています。"
+      },
+      {
+        text: "限定的保証業務では、合理的保証業務よりも高い水準の保証を提供するため、より多くの監査証拠を収集する必要がある。",
+        isCorrect: false,
+        explanation: "誤りです。合理的保証業務の方が高い水準の保証を提供し、限定的保証業務はそれよりも低い水準（消極的形式の結論など）の保証となります。"
+      }
+    ],
+    source: "経済産業省「システム監査基準（令和5年4月改訂）」前文・基準5 ／ IPA システム監査技術者試験 午前Ⅱ 過去問ベース",
+    terms: [
+      { term: "アシュアランス業務（保証業務）", desc: "一定の規準に照らして情報システムのリスクコントロールが適切に整備・運用されているかを評価し、保証を付与する業務です。" },
+      { term: "アドバイザリー業務（助言業務）", desc: "独立性と客観性を保持しつつ、ガバナンスやリスクマネジメント、コントロールの改善に向けて助言・指導を行う業務です。" }
+    ]
+  },
+  {
+    id: "AU-003",
+    category: "監査技法・サンプリング",
+    examYear: "令和6年度秋期",
+    questionNo: "午前Ⅱ 問4（要確認・過去問ベース）",
+    question: "監査サンプリングにおいて、母集団から一定の間隔ごとにサンプルを抽出する技法であり、最初の抽出単位を無作為に決定した上で、母集団の総数をサンプル数で除した抽出間隔ごとにサンプルを抜き出す手法はどれか。",
+    choices: [
+      {
+        text: "システマティックサンプリング（系統抽出法）",
+        isCorrect: true,
+        explanation: "正解です。最初の1件を乱数等で無作為に選び、その後は一定間隔（抽出間隔 k = N / n）で機械的に抽出する手法です。"
+      },
+      {
+        text: "ハップハザードサンプリング（任意抽出法）",
+        isCorrect: false,
+        explanation: "誤りです。監査人が意識的な偏りを入れずに任意に抽出する非統計的サンプリング手法です。"
+      },
+      {
+        text: "ブロックサンプリング（集団抽出法）",
+        isCorrect: false,
+        explanation: "誤りです。連続した期間や一連番号のまとまり（ブロック）をそのまま抽出する手法であり、母集団全体を代表しにくい欠点があります。"
+      },
+      {
+        text: "層化サンプリング（層別抽出法）",
+        isCorrect: false,
+        explanation: "誤りです。母集団を金額規模や特性などの同質なグループ（層）に分割し、各層からサンプルを抽出する手法です。"
+      }
+    ],
+    source: "IPA システム監査技術者試験 午前Ⅱ 過去問ベース ／ 監査基準委員会報告書530「監査サンプリング」",
+    terms: [
+      { term: "統計的サンプリング", desc: "サンプルの無作為抽出と、確率論に基づくサンプル結果の評価（サンプリングリスクの計量的測定）を行う手法です。" },
+      { term: "システマティックサンプリングの注意点", desc: "母集団の並び順に特定の周期性（例：10件ごとに特定の担当者が処理している等）がある場合、抽出間隔と一致すると偏りが生じるため確認が必要です。" }
+    ]
+  },
+  {
+    id: "AU-004",
+    category: "内部統制・J-SOX",
+    examYear: "令和6年度秋期",
+    questionNo: "午前Ⅱ 問6（要確認・過去問ベース）",
+    question: "財務報告に係る内部統制（J-SOX）における「IT全般統制（ITGC）」と「IT業務処理統制（ITAC）」の組合せとして、適切なものはどれか。",
+    choices: [
+      {
+        text: "IT全般統制：システム開発・変更管理やアクセス管理 ／ IT業務処理統制：受注入力時のマスタ照合や自動計算チェック",
+        isCorrect: true,
+        explanation: "正解です。ITGCはシステム全体の運用・開発環境の信頼性を支える基盤的統制、ITACは個々の業務アプリケーションに組み込まれた自動化された統制です。"
+      },
+      {
+        text: "IT全般統制：売上データの重複入力チェック ／ IT業務処理統制：本番環境へのプログラム移行承認手続き",
+        isCorrect: false,
+        explanation: "誤りです。記述が逆になっています。プログラム移行承認はIT全般統制、重複入力チェックはIT業務処理統制です。"
+      },
+      {
+        text: "IT全般統制：特権IDの定期的な棚卸し ／ IT業務処理統制：データセンターの入退室管理",
+        isCorrect: false,
+        explanation: "誤りです。特権IDの棚卸しもデータセンターの入退室管理も、いずれもIT全般統制（アクセス管理・物理的セキュリティ）に該当します。"
+      },
+      {
+        text: "IT全般統制：与信限度額超過時の自動エラー出力 ／ IT業務処理統制：batch処理のエラー監視と再実行手続き",
+        isCorrect: false,
+        explanation: "誤りです。与信限度額の自動チェックはIT業務処理統制、バッチ処理の運用監視はIT全般統制です。"
+      }
+    ],
+    source: "金融庁「財務報告に係る内部統制の評価及び監査の基準並びに同実施基準」 ／ IPA システム監査技術者試験 午前Ⅱ 過去問ベース",
+    terms: [
+      { term: "IT全般統制（ITGC）", desc: "IT業務処理統制が有効に機能する環境を保証するための統制活動（開発・保守、運用・管理、アクセス管理、外部委託管理など）です。" },
+      { term: "IT業務処理統制（ITAC）", desc: "業務プロセスに組み込まれたシステム上の自動化された統制（入力データの妥当性チェック、自動計算、例外レポート出力など）です。" }
+    ]
+  },
+  {
+    id: "AU-005",
+    category: "監査技法・CAAT",
+    examYear: "令和4年度秋期",
+    questionNo: "午前Ⅱ 問5（要確認・過去問ベース）",
+    question: "コンピュータ利用監査技法（CAAT）の一つである「並行シミュレーション法」の説明として、適切なものはどれか。",
+    choices: [
+      {
+        text: "監査人が作成した検証用プログラムに実際の本番データを入力し、本番システムが出力した結果と突合して処理の正確性を検証する。",
+        isCorrect: true,
+        explanation: "正解です。本番データを「監査人側の独立したプログラム」と「本番プログラム」の両方で処理し、結果を比較するのが並行シミュレーション法です。"
+      },
+      {
+        text: "監査人が作成した架空のテストデータを本番システムに入力し、あらかじめ計算しておいた期待結果と出力結果を比較する。",
+        isCorrect: false,
+        explanation: "誤りです。これは「テストデータ法」の説明です。"
+      },
+      {
+        text: "本番アプリケーションのプログラム内に監査用のモジュールをあらかじめ組み込んでおき、特定の条件を満たす取引データをリアルタイムに抽出・記録する。",
+        isCorrect: false,
+        explanation: "誤りです。これは「組込み監査モジュール法（EAM）」または「統合テストファシリティ法（ITF）」の説明です。"
+      },
+      {
+        text: "プログラムのソースコードを自動的に解析し、実行されないデッドコードや不正な分岐ロジックの有無を静的に検査する。",
+        isCorrect: false,
+        explanation: "誤りです。これは「静的コード解析（プログラムコード比較・解析技法）」の説明です。"
+      }
+    ],
+    source: "IPA システム監査技術者試験 午前Ⅱ 過去問ベース",
+    terms: [
+      { term: "CAAT（Computer Assisted Audit Techniques）", desc: "監査人が監査手続を効率的かつ効果的に実施するためにコンピュータや専用ソフトウェアを利用する技法の総称です。" },
+      { term: "並行シミュレーション法のメリット", desc: "本番環境にテストデータを流す必要がないため、本番データベースを汚染するリスクがありません。" }
+    ]
+  },
+  {
+    id: "AU-006",
+    category: "セキュリティ・クラウド監査",
+    examYear: "令和6年度秋期",
+    questionNo: "午前Ⅱ 問11（要確認・過去問ベース）",
+    question: "クラウドサービス（IaaS / PaaS / SaaS）における「責任共有モデル（Shared Responsibility Model）」に関する記述として、適切なものはどれか。",
+    choices: [
+      {
+        text: "IaaSでは、仮想マシン上のOSのセキュリティパッチ適用やゲストOS内のアクセス制御の責任は、原則としてクラウドサービス利用者が負う。",
+        isCorrect: true,
+        explanation: "正解です。IaaSでは物理インフラやハイパーバイザまではクラウド事業者が責任を負い、OSより上位レイヤは利用者の責任範囲となります。"
+      },
+      {
+        text: "SaaSでは、アプリケーションの脆弱性修正やデータセンターの物理的入退室管理の責任をクラウドサービス利用者が負う。",
+        isCorrect: false,
+        explanation: "誤りです。SaaSでは物理設備からアプリケーション層までクラウド事業者が管理責任を負い、利用者はアカウント管理やデータ入力・設定の責任を負います。"
+      },
+      {
+        text: "どのサービス形態（IaaS・PaaS・SaaS）であっても、データそのものの機密性確保やアクセス権限設定の最終責任はクラウド事業者に移転する。",
+        isCorrect: false,
+        explanation: "誤りです。データの分類・ガバナンス・利用者アクセス権の管理責任は、常にクラウドサービス利用者側に残ります。"
+      },
+      {
+        text: "PaaSでは、ミドルウェアやランタイム環境のパッチ適用は利用者が行い、アプリケーションコードの脆弱性管理はクラウド事業者が行う。",
+        isCorrect: false,
+        explanation: "誤りです。PaaSではOS・ミドルウェア・ランタイムまでは事業者が管理し、その上で動かすアプリケーションやデータは利用者が管理します。"
+      }
+    ],
+    source: "経済産業省「クラウドサービス利用のための情報セキュリティマネジメントガイドライン」 ／ IPA システム監査技術者試験 午前Ⅱ 過去問ベース",
+    terms: [
+      { term: "責任共有モデル", desc: "クラウド環境におけるセキュリティや運用の責任範囲を、クラウド事業者（CSP）と利用者（顧客）の間でサービスモデル（IaaS/PaaS/SaaS）ごとに分担する考え方です。" },
+      { term: "CSPM（Cloud Security Posture Management）", desc: "クラウド環境の設定ミス（ストレージの公開設定や過剰な権限付与など）を継続的に監視・検知するセキュリティツールです。" }
+    ]
+  },
+  {
+    id: "AU-007",
+    category: "セキュリティ・最新技術",
+    examYear: "令和7年度秋期",
+    questionNo: "午前Ⅱ 問14（要確認・過去問ベース）",
+    question: "ソフトウェアサプライチェーンのセキュリティ対策として注目される「SBOM（Software Bill of Materials）」の説明として、最も適切なものはどれか。",
+    choices: [
+      {
+        text: "ソフトウェアを構成するコンポーネント、オープンソースソフトウェア（OSS）、ライブラリおよびそれらの依存関係やバージョン情報を一覧化した部品表である。",
+        isCorrect: true,
+        explanation: "正解です。SBOMを整備することで、新たな脆弱性（例：Log4jなど）が公表された際に自社システムへの影響範囲を迅速に特定できます。"
+      },
+      {
+        text: "システム開発プロジェクトにおける作業分解構成図（WBS）と予算配分を紐づけたコスト管理台帳である。",
+        isCorrect: false,
+        explanation: "誤りです。それはプロジェクトマネジメントにおけるコストベースラインやWBS辞書の説明です。"
+      },
+      {
+        text: "ネットワーク機器やサーバの脆弱性診断結果をCVSSスコア順に並べ替えたペネトレーションテスト報告書である。",
+        isCorrect: false,
+        explanation: "誤りです。SBOMは診断報告書ではなく、ソフトウェア内部の構成要素リストです。"
+      },
+      {
+        text: "クラウドサービス事業者が第三者監査機関から取得する内部統制保証報告書（SOC2 Type2報告書）の別称である。",
+        isCorrect: false,
+        explanation: "誤りです。SOC2報告書は外部委託先の内部統制を評価した保証報告書であり、SBOMとは異なります。"
+      }
+    ],
+    source: "経済産業省「ソフトウェア管理に向けたSBOMの導入に関する手引」 ／ IPA システム監査技術者試験 午前Ⅱ 過去問ベース",
+    terms: [
+      { term: "SBOM（ソフトウェア部品表）", desc: "SPDXやCycloneDXなどの標準フォーマットで記述され、脆弱性管理やOSSライセンス遵守の監査証跡として活用されます。" },
+      { term: "サプライチェーンリスク", desc: "自社が直接開発したコードだけでなく、外部から調達したOSSやサードパーティ製ライブラリ経由で攻撃を受けるリスクです。" }
+    ]
+  },
+  {
+    id: "AU-008",
+    category: "セキュリティ・最新技術",
+    examYear: "令和6年度秋期",
+    questionNo: "午前Ⅱ 問13（要確認・過去問ベース）",
+    question: "ランサムウェア攻撃への耐性を高めるバックアップ対策である「イミュータブル（Immutable）バックアップ」の説明として、適切なものはどれか。",
+    choices: [
+      {
+        text: "WORM（Write Once Read Many）技術などを利用し、指定した保持期間中は管理者権限であってもデータの改ざんや削除ができないように保護されたバックアップである。",
+        isCorrect: true,
+        explanation: "正解です。攻撃者が管理者権限を奪取してバックアップの削除を試みても、一定期間は変更・削除が不可能なため確実な復旧が可能になります。"
+      },
+      {
+        text: "前回のフルバックアップ以降に変更されたファイルのみを毎回差分として保存し、ストレージ容量を最小化するバックアップ方式である。",
+        isCorrect: false,
+        explanation: "誤りです。それは「差分バックアップ」の説明です。"
+      },
+      {
+        text: "本番データベースのトランザクションログを遠隔地の待機系サーバへリアルタイムに転送し、同期レプリケーションを行う仕組みである。",
+        isCorrect: false,
+        explanation: "誤りです。リアルタイム同期のみでは、本番側で暗号化やデータ破壊が発生すると待機系にも即座に反映されてしまうリスクがあります。"
+      },
+      {
+        text: "バックアップデータを暗号化せずに平文のままクラウドストレージへ保存し、リストア時の復号時間をゼロにする方式である。",
+        isCorrect: false,
+        explanation: "誤りです。バックアップデータも情報漏えい対策として暗号化することが推奨されます。"
+      }
+    ],
+    source: "IPA「ランサムウェア対策特設ページ」 ／ IPA システム監査技術者試験 午前Ⅱ 過去問ベース",
+    terms: [
+      { term: "3-2-1-1-0ルール", desc: "3つのデータコピー、2種類の異なる媒体、1つはオフサイト保管、1つはオフラインまたはイミュータブル（変更不可）、0エラー検証というバックアップ原則です。" },
+      { term: "エアギャップ（Air Gap）", desc: "バックアップ媒体をネットワークから物理的または論理的に完全に切り離して保管する手法です。" }
+    ]
+  },
+  {
+    id: "AU-009",
+    category: "セキュリティ・アクセス制御",
+    examYear: "令和7年度秋期",
+    questionNo: "午前Ⅱ 問15（要確認・過去問ベース）",
+    question: "特権ID管理における「JIT（Just-In-Time）特権アクセス」の考え方として、最も適切なものはどれか。",
+    choices: [
+      {
+        text: "管理者アカウントに常時特権を付与するのではなく、作業申請と承認に基づき必要な期間・最小限の権限だけを動的に付与し、作業完了後に自動的に剥奪する。",
+        isCorrect: true,
+        explanation: "正解です。常時有効な特権（Standing Privilege）を排除することで、万一アカウントが侵害された際の被害範囲を最小化します。"
+      },
+      {
+        text: "システム障害発生時の緊急対応を迅速化するため、運用担当者全員に共通のrootパスワードを事前に共有しておく。",
+        isCorrect: false,
+        explanation: "誤りです。共通アカウントの利用は個人の特定（責任追跡性）ができなくなるため、システム監査上重大な不備となります。"
+      },
+      {
+        text: "特権IDのパスワードを90日ごとに定期変更する運用を徹底すれば、多要素認証（MFA）の導入は不要とする。",
+        isCorrect: false,
+        explanation: "誤りです。特権IDには多要素認証の適用が強く求められます。"
+      },
+      {
+        text: "特権IDによる操作ログは、本人が改ざんできないよう本人のローカルPC内にのみ保存する。",
+        isCorrect: false,
+        explanation: "誤りです。操作ログは特権利用者本人が削除・改ざんできない独立したログサーバ等へ転送して保全する必要があります。"
+      }
+    ],
+    source: "経済産業省「サイバーセキュリティ経営ガイドライン Ver 3.0」 ／ IPA システム監査技術者試験 午前Ⅱ 過去問ベース",
+    terms: [
+      { term: "最小権限の原則（Principle of Least Privilege）", desc: "利用者やプログラムに対し、業務遂行に必要最小限の権限のみを付与するセキュリティの基本原則です。" },
+      { term: "PAM（Privileged Access Management）", desc: "特権IDの貸出申請・承認ワークフロー、パスワード自動変更、操作画面の録画・ログ監視を統合管理する仕組みです。" }
+    ]
+  },
+  {
+    id: "AU-010",
+    category: "AIガバナンス・情報管理",
+    examYear: "令和7年度秋期",
+    questionNo: "午前Ⅱ 問10（要確認・過去問ベース）",
+    question: "企業における生成AIの業務利用を監査する際、「シャドーAI」のリスクとそれに対するコントロールの組合せとして、適切なものはどれか。",
+    choices: [
+      {
+        text: "リスク：従業員が会社の許可なく外部の公開型生成AIサービスに機密情報や個人情報を入力し、学習データとして再利用・漏えいする ／ コントロール：利用ガイドラインの策定、許可制の法人向け環境（学習オフ設定）の提供、DLPやCASBによる監視",
+        isCorrect: true,
+        explanation: "正解です。会社が把握・管理していない外部AIツールの無断利用（シャドーAI）による情報漏えいを防ぐには、ルール整備と技術的統制の両面が必要です。"
+      },
+      {
+        text: "リスク：AIモデルが学習データに過適合し、未知のデータに対する推論精度が低下する ／ コントロール：ドロップアウト層の追加と正則化パラメータの調整",
+        isCorrect: false,
+        explanation: "誤りです。これは機械学習モデル開発時の過学習（オーバーフィッティング）対策であり、シャドーAIの説明ではありません。"
+      },
+      {
+        text: "リスク：生成AIが事実に基づかない誤った回答（ハルシネーション）を出力する ／ コントロール：外部ネットワークとの通信をすべて遮断したエアギャップ環境の構築",
+        isCorrect: false,
+        explanation: "誤りです。ハルシネーション対策にはRAG（検索拡張生成）の活用や人間によるファクトチェック（Human-in-the-loop）が有効です。"
+      },
+      {
+        text: "リスク：クラウドベンダーが提供するAPIの従量課金が高騰する ／ コントロール：全従業員のインターネット閲覧を全面禁止する",
+        isCorrect: false,
+        explanation: "誤りです。全面禁止は業務効率を著しく損ない、かえって私物端末でのシャドーAI利用を助長する恐れがあります。"
+      }
+    ],
+    source: "経済産業省・総務省「AI事業者ガイドライン（第1.0版）」 ／ IPA システム監査技術者試験 午前Ⅱ 頻出テーマ",
+    terms: [
+      { term: "シャドーAI（Shadow AI）", desc: "組織のIT部門やセキュリティ部門の承認・管理を受けずに、従業員が個人的に業務へ利用する生成AIサービスやツールのことです。" },
+      { term: "CASB（Cloud Access Security Broker）", desc: "利用者とクラウドサービスの間に位置し、クラウド利用状況の可視化、利用制限、データ保護ポリシーを一元適用する仕組みです。" }
+    ]
+  },
+  {
+    id: "AU-011",
+    category: "法務・コンプライアンス",
+    examYear: "令和5年度秋期",
+    questionNo: "午前Ⅱ 問22（要確認・過去問ベース）",
+    question: "改正個人情報保護法に基づき、個人データの漏えい等が発生し、個人の権利利益を害するおそれが大きい事態（要配慮個人情報の漏えい等）に該当した場合の個人情報保護委員会への報告義務に関する記述として、適切なものはどれか。",
+    choices: [
+      {
+        text: "事態を知った後、速やかに（概ね3〜5日以内を目安に）第一報（速報）を行い、原則として30日以内（不正アクセス等の場合は60日以内）に確報を行う必要がある。",
+        isCorrect: true,
+        explanation: "正解です。個人情報保護委員会への報告は「速報（概ね3〜5日以内）」と「確報（30日以内、不正目的によるものは60日以内）」の2段階で行います。"
+      },
+      {
+        text: "漏えい件数が1,000件未満であれば、要配慮個人情報が含まれていても個人情報保護委員会への報告および本人への通知は免除される。",
+        isCorrect: false,
+        explanation: "誤りです。要配慮個人情報の漏えい等や不正アクセス等による漏えいは、件数が「1件」であっても報告・通知義務の対象となります。"
+      },
+      {
+        text: "社内調査が完全に完了し、再発防止策がすべて実装された後に、一度だけ最終報告書を提出すればよい。",
+        isCorrect: false,
+        explanation: "誤りです。調査完了を待たずに、把握している範囲で速報を提出する義務があります。"
+      },
+      {
+        text: "本人への通知が困難な場合であっても、Webサイトでの公表などの代替措置は認められず、必ず全員へ書面を郵送しなければならない。",
+        isCorrect: false,
+        explanation: "誤りです。連絡先が不明であるなど本人への通知が困難な場合には、事実関係等の公表などの代替措置を講じることが認められています。"
+      }
+    ],
+    source: "個人情報保護委員会「個人情報の保護に関する法律についてのガイドライン（通則編）」 ／ IPA システム監査技術者試験 午前Ⅱ 過去問ベース",
+    terms: [
+      { term: "報告義務の対象となる4類型", desc: "①要配慮個人情報の漏えい等、②財産的被害が生じるおそれがある漏えい等（クレカ情報等）、③不正の目的をもって行われたおそれがある漏えい等（不正アクセス・ランサムウェア等）、④1,000人を超える漏えい等、のいずれかに該当する場合です。" },
+      { term: "要配慮個人情報", desc: "本人の人種、信条、社会的身分、病歴、犯罪の経歴、犯罪により害を被った事実など、不当な差別や偏見が生じないよう取扱いに特に配慮を要する個人情報です。" }
+    ]
+  },
+  {
+    id: "AU-012",
+    category: "法務・コンプライアンス",
+    examYear: "令和6年度秋期",
+    questionNo: "午前Ⅱ 問23（要確認・過去問ベース）",
+    question: "令和5年6月に施行された改正電気通信事業法の「外部送信規律」に関する説明として、適切なものはどれか。",
+    choices: [
+      {
+        text: "Webサイトやアプリの利用者の端末から、Cookieや広告IDなどの利用者情報を第三者（アクセス解析事業者や広告配信事業者等）へ送信させる場合、送信される情報の内容や送信先、利用目的等を通知または公表等しなければならない。",
+        isCorrect: true,
+        explanation: "正解です。情報送信指令通信（Cookieや外部タグの埋め込み等）を行う電気通信事業者等に対し、通知・公表、同意取得、またはオプトアウト措置のいずれかを義務付ける規律です。"
+      },
+      {
+        text: "自社サーバ内のみで完結するセッション維持用のファーストパーティCookieであっても、すべて事前に書面による同意取得が義務付けられている。",
+        isCorrect: false,
+        explanation: "誤りです。当該サービスの提供に真に必要な情報（認証・セッション維持等）の送信は外部送信規律の適用除外とされています。"
+      },
+      {
+        text: "日本の国内企業のみに適用される法律であり、海外に拠点を持つWebサービス事業者が日本国内の利用者向けに提供する場合は対象外となる。",
+        isCorrect: false,
+        explanation: "誤りです。日本国内の利用者に対して電気通信役務を提供する場合、外国法人であっても適用対象となります。"
+      },
+      {
+        text: "個人データ（氏名・住所等）を直接送信しない限り、閲覧履歴や端末識別子のみの送信であれば規制の対象にはならない。",
+        isCorrect: false,
+        explanation: "誤りです。個人情報保護法上の「個人データ」に該当しないCookie情報等であっても、利用者に関する情報として外部送信規律の対象になります。"
+      }
+    ],
+    source: "総務省「電気通信事業法における外部送信規律」 ／ IPA システム監査技術者試験 午前Ⅱ 過去問ベース",
+    terms: [
+      { term: "外部送信規律（情報送信指令通信）", desc: "利用者のブラウザやアプリに指令を出し、利用者の端末に記録された情報を利用者以外の第三者のサーバへ送信させる仕組みに対する透明性確保のルールです。" },
+      { term: "オプトアウト措置", desc: "利用者の求めに応じて外部送信を停止する仕組みを用意し、その旨を容易に知り得る状態に置く対応方法です。" }
+    ]
+  },
+  {
+    id: "AU-013",
+    category: "システム運用・BCP/DR",
+    examYear: "令和4年度秋期",
+    questionNo: "午前Ⅱ 問18（要確認・過去問ベース）",
+    question: "事業継続計画（BCP）および災害復旧（DR）における「RTO（目標復旧時間）」と「RPO（目標復旧時点）」の関係に関する記述として、適切なものはどれか。",
+    choices: [
+      {
+        text: "RTOは障害発生からシステム・業務を復旧させるまでの許容時間であり、RPOは障害発生時点から遡ってどの時点のデータまで復旧させるかの許容データ損失期間である。",
+        isCorrect: true,
+        explanation: "正解です。RTO（Recovery Time Objective）は「時間軸（止まっていられる時間）」、RPO（Recovery Point Objective）は「データ時点（失っても許容できる過去時点）」を表します。"
+      },
+      {
+        text: "RPOをゼロ（データ損失ゼロ）にするには、1日1回の夜間バッチによるオフラインバックアップを実施すれば達成できる。",
+        isCorrect: false,
+        explanation: "誤りです。1日1回のバックアップでは最大24時間分のデータ損失が生じるため、RPO=24時間となります。RPOゼロには同期レプリケーション等が必要です。"
+      },
+      {
+        text: "RTOを短く設定するほど、コールドスタンバイ方式を採用することで待機コストと復旧時間の双方を最小化できる。",
+        isCorrect: false,
+        explanation: "誤りです。コールドスタンバイはコストは低いものの、ハードウェアの調達やOS・アプリ構築から行うため復旧時間（RTO）が長くなります。"
+      },
+      {
+        text: "RLO（目標復旧レベル）とは、障害発生後にシステムを完全停止させたまま維持する最長期間のことである。",
+        isCorrect: false,
+        explanation: "誤りです。RLO（Recovery Level Objective）は、目標とするサービス水準や業務処理能力の復旧レベル（例：通常の70%のキャパシティで再開等）を指します。"
+      }
+    ],
+    source: "ISO 22301（事業継続マネジメントシステム） ／ IPA システム監査技術者試験 午前Ⅱ 過去問ベース",
+    terms: [
+      { term: "RTO（Recovery Time Objective：目標復旧時間）", desc: "インシデント発生後、業務やシステムが再開されるまでの目標時間です。" },
+      { term: "RPO（Recovery Point Objective：目標復旧時点）", desc: "どの時点の状態までデータを復旧させるかを示す指標（許容されるデータ損失の時間幅）です。" }
+    ]
+  },
+  {
+    id: "AU-014",
+    category: "ITサービスマネジメント",
+    examYear: "令和5年度秋期",
+    questionNo: "午前Ⅱ 問19（要確認・過去問ベース）",
+    question: "SRE（Site Reliability Engineering）における「エラーバジェット（Error Budget）」の考え方として、適切なものはどれか。",
+    choices: [
+      {
+        text: "SLO（サービスレベル目標）で許容されたダウンタイムやエラー率の上限枠であり、予算が残っている間は新機能のリリース速度を優先し、使い切った場合は信頼性改善作業を優先する。",
+        isCorrect: true,
+        explanation: "正解です。エラーバジェット（100% − SLO）を指標とすることで、「開発スピード（機能追加）」と「運用安定性（信頼性）」のバランスを客観的に判断します。"
+      },
+      {
+        text: "システム障害が発生した際に顧客へ支払う違約金（SLAペナルティ）の年間予算枠のことである。",
+        isCorrect: false,
+        explanation: "誤りです。金額の予算ではなく、許容されるエラーや停止時間の割合（バジェット）を指します。"
+      },
+      {
+        text: "システム開発プロジェクトにおいて、テスト工程で発見されるバグ件数の上限目標値を定めた品質指標である。",
+        isCorrect: false,
+        explanation: "誤りです。開発テストのバグ密度ではなく、本番運用サービスの可用性・信頼性指標に基づく概念です。"
+      },
+      {
+        text: "エラーバジェットをゼロに設定することで、あらゆる変更凍結（チェンジフリーズ）を廃止し、毎日無制限に本番リリースを行う手法である。",
+        isCorrect: false,
+        explanation: "誤りです。エラーバジェットがゼロ（SLO 100%）だと一切の障害も許容されないため、事実上変更やリリースができなくなります。"
+      }
+    ],
+    source: "IPA システム監査技術者試験 午前Ⅱ 過去問ベース ／ SRE（サイトリライアビリティエンジニアリング）原則",
+    terms: [
+      { term: "SLI / SLO / SLA", desc: "SLI（指標：レイテンシや可用性の実測値）、SLO（目標：SLIが達成すべき内部目標値）、SLA（合意：顧客との契約上の保証水準）の3層で管理します。" },
+      { term: "エラーバジェットポリシー", desc: "エラーバジェットが枯渇した際に、新機能リリースを一時停止してポストモーテム（事後分析）や信頼性向上タスクに集中する合意ルールです。" }
+    ]
+  },
+  {
+    id: "AU-015",
+    category: "システム開発・プロジェクト管理",
+    examYear: "令和4年度秋期",
+    questionNo: "午前Ⅱ 問16（要確認・過去問ベース）",
+    question: "開発・セキュリティ・運用の連携を強化する「DevSecOps」における「シフトレフト（Shift Left）」の考え方として、最も適切なものはどれか。",
+    choices: [
+      {
+        text: "セキュリティテストや脆弱性チェックをリリース直前の工程だけでなく、要件定義・設計・コーディングといった開発ライフサイクルのより早い（左側）段階から組み込む。",
+        isCorrect: true,
+        explanation: "正解です。工程図の左側（上流工程）へセキュリティ対策を前倒しすることで、手戻りコストの削減とリリース遅延の防止を図ります。"
+      },
+      {
+        text: "本番稼働後の運用監視チームにすべてのセキュリティ責任を委譲し、開発チームは機能実装のみに専念する。",
+        isCorrect: false,
+        explanation: "誤りです。それは従来の縦割り体制であり、DevSecOpsの考え方とは逆行します。"
+      },
+      {
+        text: "ソースコードの静的解析（SAST）を廃止し、本番リリース後に外部ホワイトハッカーによるバグバウンティプログラムのみで脆弱性を検出する。",
+        isCorrect: false,
+        explanation: "誤りです。CI/CDパイプラインにSAST（静的解析）やDAST（動的解析）、SCA（ソフトウェア構成解析）を自動組み込みするのがDevSecOpsの基本です。"
+      },
+      {
+        text: "システム開発のスケジュールが遅延した場合、優先度の低いセキュリティ要件を後回しにして次期フェーズへ先送りする。",
+        isCorrect: false,
+        explanation: "誤りです。セキュリティ要件の先送りは「シフトライト」であり、重大なインシデントリスクを残すことになります。"
+      }
+    ],
+    source: "IPA「DevSecOps導入ガイド」 ／ IPA システム監査技術者試験 午前Ⅱ 過去問ベース",
+    terms: [
+      { term: "SAST（静的アプリケーションセキュリティテスト）", desc: "アプリケーションを実行せずに、ソースコードやバイナリを解析して脆弱性を検出する手法です。" },
+      { term: "DAST（動的アプリケーションセキュリティテスト）", desc: "稼働中のアプリケーションに対して外部から疑似攻撃や入力を送り込み、挙動から脆弱性を検出する手法です。" }
+    ]
+  }
+  ,
+  {
+    id: "AU-016",
+    category: "システム監査基準・管理基準",
+    examYear: "令和5年度秋期",
+    questionNo: "午前Ⅱ 問3（要確認・過去問ベース）",
+    question: "「システム監査基準（令和5年改訂）」におけるシステム監査人の監査証拠の入手と評価に関する記述として、最も適切なものはどれか。",
+    choices: [
+      {
+        text: "システム監査人は、監査目的に照らして十分かつ適切な監査証拠を入手し、それに基づいて監査結論を形成しなければならない。",
+        isCorrect: true,
+        explanation: "正解です。十分性（量・網羅性）と適切性（妥当性・信頼性）を備えた監査証拠に基づいて評価・結論を導くのが監査の基本原則です。"
+      },
+      {
+        text: "監査対象部門の責任者から口頭で説明を受けた内容だけであっても、責任者の役職が部長以上であれば客観的な監査証拠としてそのまま採用できる。",
+        isCorrect: false,
+        explanation: "誤りです。口頭説明は補助的な手がかりにはなりますが、記録・ログ・実査など他の裏付けとなる証拠と組み合わせて信頼性を評価する必要があります。"
+      },
+      {
+        text: "監査証拠の収集コストを抑えるため、監査対象システムに重大な脆弱性の兆候がある場合でも、サンプリング数を減らして短時間で結論を出すことが優先される。",
+        isCorrect: false,
+        explanation: "誤りです。リスクが高い領域や兆候がある領域では、むしろ検証範囲やサンプルの精査を慎重に行う必要があります。"
+      },
+      {
+        text: "外部委託先が作成した自己点検シートは、第三者が作成した文書であるため、監査人が内容を検証せずにそのまま監査証拠として利用できる。",
+        isCorrect: false,
+        explanation: "誤りです。自己点検結果であっても、根拠資料との突合やサンプリング検証などを通じてその信頼性を評価する必要があります。"
+      }
+    ],
+    source: "経済産業省「システム監査基準（令和5年4月改訂）」基準3・基準4 ／ IPA システム監査技術者試験 午前Ⅱ 過去問ベース",
+    terms: [
+      { term: "十分性と適切性", desc: "十分性は監査証拠の「量（サンプル数や網羅性）」、適切性は監査証拠の「質（関連性と信頼性）」を指します。" },
+      { term: "自己点検（CSA：Control Self-Assessment）", desc: "業務部門や運用部門が自らの統制状況を評価する仕組みで、監査人はその結果の妥当性を独立した視点から検証します。" }
+    ]
+  },
+  {
+    id: "AU-017",
+    category: "システム監査基準・管理基準",
+    examYear: "令和6年度秋期",
+    questionNo: "午前Ⅱ 問1（要確認・過去問ベース）",
+    question: "「システム管理基準（令和5年改訂）」において、情報システムの企画・開発・運用・保守の各段階におけるリスクマネジメントやコントロール整備の責任主体として、適切なものはどれか。",
+    choices: [
+      {
+        text: "組織の経営陣や情報システム部門・業務部門などの管理責任者が、自らの責任でリスクを評価し、必要なコントロールを整備・運用する。",
+        isCorrect: true,
+        explanation: "正解です。システム管理基準は経営陣や管理責任者が実践すべき管理基準であり、統制の整備・運用責任は組織側にあります。"
+      },
+      {
+        text: "システム監査人が、監査対象部門に代わって情報セキュリティポリシーや運用手順書を策定し、その運用結果についても責任を負う。",
+        isCorrect: false,
+        explanation: "誤りです。規程策定や運用管理は管理責任者の役割であり、システム監査人が代行・責任を負うものではありません。"
+      },
+      {
+        text: "システム開発を請け負う外部ベンダーに一括委託した場合、組織側の管理責任はすべてベンダーに移転し、組織内の管理体制は不要となる。",
+        isCorrect: false,
+        explanation: "誤りです。外部委託しても委託元組織の管理責任や説明責任（アカウンタビリティ）は消滅しません。"
+      },
+      {
+        text: "システム管理基準は、新規システムの開発フェーズのみを対象としており、稼働後の運用・保守や廃棄フェーズは対象外である。",
+        isCorrect: false,
+        explanation: "誤りです。企画・開発だけでなく、運用・保守や更改・廃棄を含むシステムライフサイクル全体が対象です。"
+      }
+    ],
+    source: "経済産業省「システム管理基準（令和5年4月改訂）」 ／ IPA システム監査技術者試験 午前Ⅱ 過去問ベース",
+    terms: [
+      { term: "システム管理基準", desc: "情報システム戦略の立案から開発、運用、保守に至る一連のマネジメントにおいて、組織が遵守すべき実践規範です。" },
+      { term: "アカウンタビリティ（説明責任）", desc: "権限や業務を委任した場合でも、最終的な結果やリスク対応について利害関係者へ説明する責任のことです。" }
+    ]
+  },
+  {
+    id: "AU-018",
+    category: "内部統制・J-SOX",
+    examYear: "令和5年度秋期",
+    questionNo: "午前Ⅱ 問7（要確認・過去問ベース）",
+    question: "財務報告に係る内部統制の評価において、決算・財務報告プロセスに関連する業務処理統制やIT全般統制の不備を評価する際の考え方として、適切なものはどれか。",
+    choices: [
+      {
+        text: "内部統制の不備が発見された場合、それが財務報告に及ぼす金額的影響や質的重要性を勘案し、「重要な欠陥」に該当するかどうかを評価する。",
+        isCorrect: true,
+        explanation: "正解です。不備の重大性は、発生可能性と財務諸表への影響度（金額的・質的側面）から評価し、重要な欠陥に該当するかを判断します。"
+      },
+      {
+        text: "IT全般統制に不備が見つかった場合、対応するIT業務処理統制が正常に機能していることが確認できても、必ず「開示すべき重要な不備」とみなされる。",
+        isCorrect: false,
+        explanation: "誤りです。ITGCに不備があっても、補償統制やITAC・手作業統制の有効性確認など代替手続によって虚偽記載リスクが低減されていれば、直ちに重要な欠陥になるとは限りません。"
+      },
+      {
+        text: "内部統制の「整備状況の評価」が良好であれば、「運用状況の評価」は過去3年間実施していなくても省略できる。",
+        isCorrect: false,
+        explanation: "誤りです。統制が設計通りに存在するか（整備状況）と、継続的に機能しているか（運用状況）は別個に評価する必要があります。"
+      },
+      {
+        text: "小規模な子会社や重要性の低い勘定科目であっても、例外なく全社・全業務プロセスと同一の厳格さで詳細な評価手続を実施しなければならない。",
+        isCorrect: false,
+        explanation: "誤りです。リスクと重要性に応じた効率的・効果的な評価（重要性の基準の適用）が認められています。"
+      }
+    ],
+    source: "金融庁「財務報告に係る内部統制の評価及び監査の基準」 ／ IPA システム監査技術者試験 午前Ⅱ 過去問ベース",
+    terms: [
+      { term: "重要な欠陥", desc: "財務諸表に重要な虚偽記載をもたらす可能性が高く、内部統制の有効性に重要な影響を及ぼす不備のことです。" },
+      { term: "補償統制（Compensating Controls）", desc: "主たる統制に不備がある場合に、その不備によって生じるリスクを低減・緩和する別の統制活動のことです。" }
+    ]
+  },
+  {
+    id: "AU-019",
+    category: "内部統制・J-SOX",
+    examYear: "令和7年度秋期",
+    questionNo: "午前Ⅱ 問8（オリジナル頻出問題）",
+    question: "職務分掌とアクセス制御の監査において、利益相反や不正・誤謬を防止するために「職務の分離（Segregation of Duties：SoD）」が特に重要となる業務の組合せはどれか。",
+    choices: [
+      {
+        text: "取引の承認・起票を行う権限と、支払処理・会計記帳を行う権限、および資産保管・照合を行う権限",
+        isCorrect: true,
+        explanation: "正解です。同一人物が取引の承認・実行・記録・資産管理を兼ねると、不正な支払いや隠蔽が可能になるため職務の分離が必要です。"
+      },
+      {
+        text: "社内イントラネットの閲覧権限と、食堂メニューの閲覧権限",
+        isCorrect: false,
+        explanation: "誤りです。財務・資産リスクや不正の機会とは直接関係しない一般的な閲覧権限の組合せです。"
+      },
+      {
+        text: "会議室の予約権限と、社用車の利用予約権限",
+        isCorrect: false,
+        explanation: "誤りです。一般的な施設予約権限であり、SoDの典型例ではありません。"
+      },
+      {
+        text: "開発環境での単体テスト実行権限と、開発環境でのソースコード編集権限",
+        isCorrect: false,
+        explanation: "誤りです。開発環境における開発者の作業であり、本番環境への変更承認・本番移行権限との分離が重要になります。"
+      }
+    ],
+    source: "COBIT 2019 ／ 経済産業省「システム管理基準」 ／ AU午前Ⅱ 重要頻出テーマ",
+    terms: [
+      { term: "職務の分離（SoD：Segregation of Duties）", desc: "不正や重大な誤りを防ぐため、権限や責任を複数の担当者・役割に分割する内部統制の基本原則です。" },
+      { term: "SoDコンフリクト（権限衝突）", desc: "1人の利用者に本来両立させてはならない複数の職務権限が付与されている状態のことです。" }
+    ]
+  },
+  {
+    id: "AU-020",
+    category: "監査技法・サンプリング",
+    examYear: "令和5年度秋期",
+    questionNo: "午前Ⅱ 問5（要確認・過去問ベース）",
+    question: "監査サンプリングにおける「サンプリングリスク」に関する記述として、適切なものはどれか。",
+    choices: [
+      {
+        text: "サンプルに基づいて下した監査人の結論が、母集団全体を調査した場合に得られる結論と異なる可能性があるリスクのことである。",
+        isCorrect: true,
+        explanation: "正解です。全数ではなく一部（サンプル）のみを調べることで生じる、母集団の真の状態と結論が食い違うリスクがサンプリングリスクです。"
+      },
+      {
+        text: "監査人が不適切な監査手続を選択したり、入手した証拠の解釈を誤ったりするなど、サンプル抽出以外の要因によって生じるリスクはサンプリングリスクに含まれる。",
+        isCorrect: false,
+        explanation: "誤りです。手続の誤りや誤解釈などは「非サンプリングリスク（Non-sampling risk）」に分類されます。"
+      },
+      {
+        text: "サンプルサイズを無限大に近づけても、確率論の性質上、サンプリングリスクは決して小さくならない。",
+        isCorrect: false,
+        explanation: "誤りです。サンプルサイズを大きくすれば、一般的にサンプリングリスクは低減します。"
+      },
+      {
+        text: "サンプリングリスクは統計的サンプリングにのみ存在し、非統計的サンプリングでは発生しない。",
+        isCorrect: false,
+        explanation: "誤りです。サンプル調査を行う以上、統計的・非統計的を問わずサンプリングリスクは存在します。"
+      }
+    ],
+    source: "監査基準委員会報告書530「監査サンプリング」 ／ IPA システム監査技術者試験 午前Ⅱ 過去問ベース",
+    terms: [
+      { term: "非サンプリングリスク", desc: "サンプルの抽出数ではなく、監査手続の不備、証拠の見落とし・誤解釈、統制の不備の見逃しなどから生じるリスクです。" },
+      { term: "許容逸脱率", desc: "統制の運用テストにおいて、監査人が許容できる母集団中の最大逸脱率のことです。" }
+    ]
+  },
+  {
+    id: "AU-021",
+    category: "監査技法・CAAT",
+    examYear: "令和6年度秋期",
+    questionNo: "午前Ⅱ 問6（要確認・過去問ベース）",
+    question: "CAAT（コンピュータ利用監査技法）を用いて大量の取引データから不正・異常取引を抽出する際、数値データの先頭桁（第1桁）の出現頻度が一定の対数分布に従う性質を利用して、人為的な操作や架空計上の兆候を探る分析手法はどれか。",
+    choices: [
+      {
+        text: "ベンフォードの法則（Benford's Law）に基づく分析",
+        isCorrect: true,
+        explanation: "正解です。自然発生する数値データでは先頭桁が「1」になる確率が約30.1%と最も高く、桁が大きくなるほど出現率が下がる分布を示します。人工的なキリの良い数字や操作されたデータでは乖離が生じることがあります。"
+      },
+      {
+        text: "回帰分析による季節指数の算出",
+        isCorrect: false,
+        explanation: "誤りです。時系列データの季節変動やトレンドを捉える統計手法であり、先頭桁の出現分布を調べる手法ではありません。"
+      },
+      {
+        text: "モンテカルロシミュレーション",
+        isCorrect: false,
+        explanation: "誤りです。乱数を用いて確率的な事象の試行を多数繰り返し、リスクや期待値を推計するシミュレーション手法です。"
+      },
+      {
+        text: "クリティカルパス法（CPM）",
+        isCorrect: false,
+        explanation: "誤りです。プロジェクト日程管理において、全体の所要時間を決定する最長経路を求める手法です。"
+      }
+    ],
+    source: "IPA システム監査技術者試験 午前Ⅱ 過去問ベース ／ データ分析・CAAT技法",
+    terms: [
+      { term: "ベンフォードの法則", desc: "請求金額、取引金額、人口などの幅広い数値データにおいて、先頭数字d（1〜9）が出現する確率が log10(1 + 1/d) に従う経験則です。" },
+      { term: "異常検知（Anomaly Detection）", desc: "通常の取引パターンや統計的分布から大きく外れるデータを抽出し、監査人が詳細調査する対象を絞り込むアプローチです。" }
+    ]
+  },
+  {
+    id: "AU-022",
+    category: "セキュリティ・クラウド監査",
+    examYear: "令和7年度秋期",
+    questionNo: "午前Ⅱ 問12（要確認・過去問ベース）",
+    question: "ゼロトラスト（Zero Trust）アーキテクチャの基本原則として、最も適切なものはどれか。",
+    choices: [
+      {
+        text: "社内ネットワークの内側であっても安全とはみなさず、すべてのアクセス要求に対して利用者・端末・データ・コンテキストを都度検証し、最小権限でアクセスを許可する。",
+        isCorrect: true,
+        explanation: "正解です。「決して信頼せず、常に検証する（Never trust, always verify）」がゼロトラストの中核的な考え方です。"
+      },
+      {
+        text: "境界ファイアウォールやVPNによって社内LANのperimeter（境界）を強固に防御すれば、内部ネットワーク上の通信はすべて信頼して暗号化や認証を省略する。",
+        isCorrect: false,
+        explanation: "誤りです。それは従来の「境界防御モデル」の考え方であり、ゼロトラストとは異なります。"
+      },
+      {
+        text: "一度ログインしてセッションが確立された後は、業務終了まで端末の状態変化やリスクスコアに関わらず継続的にフル権限を維持する。",
+        isCorrect: false,
+        explanation: "誤りです。ゼロトラストでは継続的な評価・検証（端末の健全性や不審な挙動の変化に応じた動的制御）が重視されます。"
+      },
+      {
+        text: "すべての業務アプリケーションをオンプレミスサーバに集約し、クラウドサービスや外部SaaSの利用を禁止する。",
+        isCorrect: false,
+        explanation: "誤りです。クラウドやリモートワークの普及を背景に、境界に依存しない保護モデルとしてゼロトラストが提唱されています。"
+      }
+    ],
+    source: "NIST SP 800-207（Zero Trust Architecture） ／ IPA システム監査技術者試験 午前Ⅱ 過去問ベース",
+    terms: [
+      { term: "ゼロトラスト（Zero Trust）", desc: "ネットワークの内外を問わずすべてのアクセスを信頼しない前提に立ち、ID・端末・ネットワーク・データごとに認証・認可・監視を行うセキュリティモデルです。" },
+      { term: "SDP / マイクロセグメンテーション", desc: "ネットワークを細かく分離（マイクロセグメンテーション）し、許可された通信経路のみを動的に確立する技術要素です。" }
+    ]
+  },
+  {
+    id: "AU-023",
+    category: "セキュリティ・クラウド監査",
+    examYear: "令和6年度秋期",
+    questionNo: "午前Ⅱ 問12（要確認・過去問ベース）",
+    question: "SASE（Secure Access Service Edge）の構成要素と特徴に関する記述として、適切なものはどれか。",
+    choices: [
+      {
+        text: "SD-WANなどのネットワーク機能と、CASB、SWG（Secure Web Gateway）、ZTNAなどのクラウド型セキュリティ機能を統合し、クラウドネイティブなサービスとして提供するアーキテクチャである。",
+        isCorrect: true,
+        explanation: "正解です。SASEはネットワーク機能とセキュリティ機能をクラウド上で統合提供することで、拠点やリモート端末からの安全なアクセスを実現します。"
+      },
+      {
+        text: "データセンター内に設置する物理アプライアンス型のUTM（統合脅威管理）機器を、各支店の拠点ごとに個別に配置して運用する手法である。",
+        isCorrect: false,
+        explanation: "誤りです。SASEは拠点ごとのオンプレミス機器に依存せず、クラウドサービスとして機能を提供する点に特徴があります。"
+      },
+      {
+        text: "社内ネットワークからインターネットへ出る通信を、すべて本社のデータセンター経由で折り返す（バックホールする）ことを前提とした設計である。",
+        isCorrect: false,
+        explanation: "誤りです。すべての通信を本社へ集約する方式は遅延や回線逼迫を招きやすく、SASEではクラウド経由で直接安全にアクセスする構成が重視されます。"
+      },
+      {
+        text: "パスワード認証のみを前提とし、多要素認証やデバイス状態の検証はSASEの対象外である。",
+        isCorrect: false,
+        explanation: "誤りです。アイデンティティやコンテキストに基づくアクセス制御（ZTNA等）が重要な要素となります。"
+      }
+    ],
+    source: "IPA システム監査技術者試験 午前Ⅱ 過去問ベース ／ クラウドセキュリティアーキテクチャ",
+    terms: [
+      { term: "SASE（セキュア・アクセス・サービス・エッジ）", desc: "SD-WANとクラウド型セキュリティ機能（CASB、FWaaS、SWG、ZTNA）を統合したフレームワークです。" },
+      { term: "ZTNA（Zero Trust Network Access）", desc: "VPNのようにネットワーク全体への到達性を与えるのではなく、特定のアプリケーションやリソースに対してのみ最小限のアクセスを許可する仕組みです。" }
+    ]
+  },
+  {
+    id: "AU-024",
+    category: "セキュリティ・アクセス制御",
+    examYear: "令和7年度秋期",
+    questionNo: "午前Ⅱ 問16（要確認・過去問ベース）",
+    question: "フィッシング攻撃やクレデンシャルスタッフィングへの対策として有効な「パスキー（Passkey / FIDO2・WebAuthn）」の特徴として、適切なものはどれか。",
+    choices: [
+      {
+        text: "公開鍵暗号方式を用い、秘密鍵は利用者の端末（または同期された認証器）内に安全に保管され、登録された正規のオリジン（ドメイン）に対してのみ認証応答を行うため、フィッシングサイトに認証情報を送信しにくい。",
+        isCorrect: true,
+        explanation: "正解です。パスキーはドメインに紐づいて検証されるため、巧妙な偽サイト（フィッシング）にアクセスしても認証情報が漏えいしにくい仕組みです。"
+      },
+      {
+        text: "利用者が設定した英数字のパスワードを、認証サーバ上で平文のまま保存して照合する仕組みである。",
+        isCorrect: false,
+        explanation: "誤りです。パスワードの平文保存は重大なセキュリティリスクであり、パスキーの仕組みとも異なります。"
+      },
+      {
+        text: "SMS（ショートメッセージサービス）で送信される6桁のワンタイムコードを毎回手入力する認証方式の総称である。",
+        isCorrect: false,
+        explanation: "誤りです。SMS認証はSIMスワップやフィッシングに対する耐性がFIDO2/パスキーより低いとされています。"
+      },
+      {
+        text: "一度パスキーを登録すると、端末を紛失・故障した場合に備えた復旧手段や複数端末での同期・代替認証手段は一切用意できない。",
+        isCorrect: false,
+        explanation: "誤りです。プラットフォーム間での同期やバックアップ、予備の認証手段などの運用設計が考慮されています。"
+      }
+    ],
+    source: "総務省・IPA「パスワードレス認証・パスキーに関する解説」 ／ IPA システム監査技術者試験 午前Ⅱ 過去問ベース",
+    terms: [
+      { term: "FIDO2 / WebAuthn", desc: "公開鍵暗号を利用したパスワードレス認証の標準規格で、フィッシング耐性の高い多要素認証を実現します。" },
+      { term: "クレデンシャルスタッフィング", desc: "他サービスから漏えいしたIDとパスワードのリストを用いて、別のサービスへ自動ログインを試行する攻撃手法です。" }
+    ]
+  },
+  {
+    id: "AU-025",
+    category: "セキュリティ・最新技術",
+    examYear: "令和5年度秋期",
+    questionNo: "午前Ⅱ 問14（要確認・過去問ベース）",
+    question: "脆弱性評価において、脆弱性の深刻度を0.0〜10.0の数値で客観的に算定するために広く利用される基準はどれか。",
+    choices: [
+      {
+        text: "CVSS（Common Vulnerability Scoring System：共通脆弱性評価システム）",
+        isCorrect: true,
+        explanation: "正解です。CVSSは脆弱性の深刻度を定量的に評価する業界標準の基準で、基本評価基準（Base Metrics）などが用いられます。"
+      },
+      {
+        text: "MTBF（Mean Time Between Failures：平均故障間隔）",
+        isCorrect: false,
+        explanation: "誤りです。MTBFはシステムの稼働信頼性・可用性を示す指標であり、脆弱性の深刻度スコアではありません。"
+      },
+      {
+        text: "CPI（Cost Performance Index：コストパフォーマンス指数）",
+        isCorrect: false,
+        explanation: "誤りです。CPIはプロジェクト管理（EVM）において、出来高（EV）と実コスト（AC）の比率からコスト効率を示す指標です。"
+      },
+      {
+        text: "RACIチャート",
+        isCorrect: false,
+        explanation: "誤りです。RACIは業務やタスクにおける役割分担（実行責任・説明責任・相談・報告）を整理するマトリクスです。"
+      }
+    ],
+    source: "IPA「共通脆弱性評価システムCVSS概説」 ／ IPA システム監査技術者試験 午前Ⅱ 過去問ベース",
+    terms: [
+      { term: "CVSS", desc: "攻撃元区分や攻撃の複雑さ、機密性・完全性・可用性への影響度などから脆弱性の深刻度を0.0〜10.0でスコア化する基準です。" },
+      { term: "ゼロデイ脆弱性", desc: "ソフトウェアの開発者による修正プログラム（パッチ）が公開される前、あるいは一般に周知される前に攻撃に悪用される脆弱性のことです。" }
+    ]
+  },
+  {
+    id: "AU-026",
+    category: "AIガバナンス・情報管理",
+    examYear: "令和7年度秋期",
+    questionNo: "午前Ⅱ 問11（オリジナル頻出問題）",
+    question: "業務システムに生成AIを組み込む際、AIが事実に基づかないもっともらしい誤情報を生成する「ハルシネーション」のリスクを低減するための対策として、適切なものはどれか。",
+    choices: [
+      {
+        text: "社内規程やマニュアルなどの信頼できる情報源を検索してプロンプトに根拠として与えるRAG（検索拡張生成）の導入や、重要業務における人間による確認（Human-in-the-loop）を組み込む。",
+        isCorrect: true,
+        explanation: "正解です。参照すべき根拠データを限定・提示するRAGや、出力の妥当性を人が確認するプロセスを設けることで、誤情報に基づく業務判断リスクを低減できます。"
+      },
+      {
+        text: "AIの出力結果に根拠が示されていなくても、流暢な文章であれば検証せずにそのまま対外的な契約書や決算数値として自動公開する。",
+        isCorrect: false,
+        explanation: "誤りです。ハルシネーションによる誤りがそのまま対外公表や業務処理に反映されるリスクが高く、監査上の重大な問題となります。"
+      },
+      {
+        text: "プロンプトインジェクション攻撃を防ぐため、AIが参照する社内ドキュメントのアクセス制御を解除し、全社員の機密ファイルを無制限に学習させる。",
+        isCorrect: false,
+        explanation: "誤りです。アクセス制御を解除すると、権限のない利用者に機密情報が漏えいする重大な情報漏えいリスクが生じます。"
+      },
+      {
+        text: "ハルシネーションはモデルパラメータの容量不足のみが原因であるため、監査ログや入出力の記録は一切保存しない。",
+        isCorrect: false,
+        explanation: "誤りです。インシデント発生時の原因究明や説明責任のために、入出力ログや利用状況の記録・管理は重要です。"
+      }
+    ],
+    source: "経済産業省・総務省「AI事業者ガイドライン」 ／ AU午前Ⅱ 重要頻出テーマ",
+    terms: [
+      { term: "RAG（Retrieval-Augmented Generation：検索拡張生成）", desc: "外部の信頼できるデータベースやドキュメントから関連情報を検索・取得し、それを踏まえて生成AIに回答を作成させる手法です。" },
+      { term: "プロンプトインジェクション", desc: "外部データや入力文に悪意ある指示を紛れ込ませ、生成AIに本来の意図と異なる動作や情報漏えいを引き起こさせる攻撃手法です。" }
+    ]
+  },
+  {
+    id: "AU-027",
+    category: "法務・コンプライアンス",
+    examYear: "令和4年度秋期",
+    questionNo: "午前Ⅱ 問21（要確認・過去問ベース）",
+    question: "個人情報保護法における「仮名加工情報」と「匿名加工情報」の違いに関する記述として、適切なものはどれか。",
+    choices: [
+      {
+        text: "匿名加工情報は特定の個人を識別できず、かつ加工に用いた情報を復元できないようにしたもので第三者提供が可能であるのに対し、仮名加工情報は他の情報と照合することで特定の個人を識別できるように加工したものであり、原則として第三者提供が禁止されている。",
+        isCorrect: true,
+        explanation: "正解です。仮名加工情報は主に社内での分析・AI学習等に利用されることを想定しており、法令に基づく場合等を除き原則として第三者提供できません。"
+      },
+      {
+        text: "仮名加工情報は復元不可能な状態まで加工するため、個人情報保護法上の「個人情報」には一切該当しない。",
+        isCorrect: false,
+        explanation: "誤りです。仮名加工情報は他の情報と照合すれば個人を識別し得るものであり、利用目的の特定や安全管理措置などの規律が適用されます（一部適用除外規定あり）。"
+      },
+      {
+        text: "匿名加工情報を作成する場合、どのような加工方法を用いても、加工の基準や作成した情報の項目を公表する必要はない。",
+        isCorrect: false,
+        explanation: "誤りです。匿名加工情報を作成したときは、含まれる個人に関する情報の項目を公表し、さらに第三者提供する場合は提供する項目と提供方法を公表する必要があります。"
+      },
+      {
+        text: "仮名加工情報と匿名加工情報は法的に全く同一の定義であり、第三者提供の可否にも違いはない。",
+        isCorrect: false,
+        explanation: "誤りです。復元可能性や第三者提供の可否、適用される義務規定に明確な違いがあります。"
+      }
+    ],
+    source: "個人情報保護法 ／ 個人情報保護委員会ガイドライン ／ IPA システム監査技術者試験 午前Ⅱ 過去問ベース",
+    terms: [
+      { term: "仮名加工情報", desc: "他の情報と照合しない限り特定の個人を識別できないように個人情報を加工して得られる情報で、主に内部解析向けです。" },
+      { term: "匿名加工情報", desc: "特定の個人を識別できないように加工し、かつ当該個人情報を復元できないようにした情報です。" }
+    ]
+  },
+  {
+    id: "AU-028",
+    category: "システム運用・BCP/DR",
+    examYear: "令和6年度秋期",
+    questionNo: "午前Ⅱ 問19（要確認・過去問ベース）",
+    question: "システム障害や災害発生時の事業継続における「BIA（Business Impact Analysis：事業影響度分析）」の目的として、最も適切なものはどれか。",
+    choices: [
+      {
+        text: "業務の中断が時間経過とともに組織の財務・法令遵守・顧客信頼などに及ぼす影響を評価し、優先的に復旧すべき重要業務の特定やRTO・RPOなどの復旧目標を設定する。",
+        isCorrect: true,
+        explanation: "正解です。BIAは「どの業務が止まるとどれくらい困るか」を分析し、BCPやDRの優先順位と目標値（RTO/RPO）を決めるための基礎となります。"
+      },
+      {
+        text: "ネットワーク機器のパケットキャプチャを行い、不正なポートスキャンやDDoS攻撃の送信元IPアドレスを特定する。",
+        isCorrect: false,
+        explanation: "誤りです。それはネットワークフォレンジックやセキュリティ監視の説明です。"
+      },
+      {
+        text: "システム開発プロジェクトの工程ごとの工数を見積もり、要員配置計画と開発予算書を作成する。",
+        isCorrect: false,
+        explanation: "誤りです。それはプロジェクトのコスト・スケジュール見積もりの説明です。"
+      },
+      {
+        text: "本番稼働中のデータベースのインデックスを再構築し、SQLクエリの応答速度を改善する。",
+        isCorrect: false,
+        explanation: "誤りです。それはデータベースのパフォーマンスチューニングの説明です。"
+      }
+    ],
+    source: "ISO 22301 ／ 内閣府「事業継続ガイドライン」 ／ IPA システム監査技術者試験 午前Ⅱ 過去問ベース",
+    terms: [
+      { term: "BIA（事業影響度分析）", desc: "業務中断による影響を時間経過とともに評価し、重要業務の優先順位や目標復旧時間（RTO）・目標復旧時点（RPO）を定める分析手法です。" },
+      { term: "MTPD（Maximum Tolerable Period of Disruption：最大許容停止期間）", desc: "事業や業務が停止しても組織が存続・維持できる限界の時間であり、RTOはMTPDを超えないように設定する必要があります。" }
+    ]
+  },
+  {
+    id: "AU-029",
+    category: "ITサービスマネジメント",
+    examYear: "令和4年度秋期",
+    questionNo: "午前Ⅱ 問17（要確認・過去問ベース）",
+    question: "ITILにおける「インシデント管理」と「問題管理」の関係に関する記述として、適切なものはどれか。",
+    choices: [
+      {
+        text: "インシデント管理は合意されたサービスレベルを維持するために通常のサービス運用をできるだけ迅速に復旧することを目的とし、問題管理は1つまたは複数のインシデントの根本原因を特定して再発を防止することを目的とする。",
+        isCorrect: true,
+        explanation: "正解です。インシデント管理は「迅速な復旧（応急処置・回避策含む）」、問題管理は「根本原因の究明と恒久対策・既知の誤り管理」を担います。"
+      },
+      {
+        text: "インシデント管理と問題管理は完全に同一のプロセスであり、根本原因が判明するまではサービスを復旧させてはならない。",
+        isCorrect: false,
+        explanation: "誤りです。インシデント管理では原因の完全究明前であっても、回避策（ワークアラウンド）等を用いて早期にサービスを復旧させることが優先されます。"
+      },
+      {
+        text: "「既知の誤り（Known Error）」とは、原因が全く不明であり、回避策も存在しない障害のことである。",
+        isCorrect: false,
+        explanation: "誤りです。既知の誤りとは、根本原因または回避策が特定されている問題（Problem）の状態を指します。"
+      },
+      {
+        text: "問題管理は、本番環境へのプログラム変更を伴う作業をすべて承認・実施する変更管理そのものを指す。",
+        isCorrect: false,
+        explanation: "誤りです。変更の審査・承認・実施統制は変更管理（Change Enablement / 変更管理）の領域です。"
+      }
+    ],
+    source: "ITIL 4 ／ IPA システム監査技術者試験 午前Ⅱ 過去問ベース",
+    terms: [
+      { term: "インシデント（Incident）", desc: "サービスの計画外の中断、またはサービスの品質低下のことです。" },
+      { term: "問題（Problem）と既知の誤り（Known Error）", desc: "1件以上のインシデントの根本原因となる事象が「問題」であり、原因や回避策が判明したものが「既知の誤り」として記録・管理されます。" }
+    ]
+  },
+  {
+    id: "AU-030",
+    category: "システム開発・プロジェクト管理",
+    examYear: "令和5年度秋期",
+    questionNo: "午前Ⅱ 問20（要確認・過去問ベース）",
+    question: "EVM（Earned Value Management：アーンドバリューマネジメント）において、ある時点でのPV（計画価値）が100万円、EV（出来高）が80万円、AC（実コスト）が90万円であるとき、スケジュール効率指数（SPI）とコスト効率指数（CPI）の評価として、適切なものはどれか。",
+    choices: [
+      {
+        text: "SPIは0.8（1.0未満のためスケジュール遅延）、CPIは約0.89（1.0未満のためコスト超過）である。",
+        isCorrect: true,
+        explanation: "正解です。SPI = EV / PV = 80 / 100 = 0.8、CPI = EV / AC = 80 / 90 ≒ 0.89 となり、いずれも1.0を下回っているため、予定より遅れており、かつ予算に対してコスト超過の状態です。"
+      },
+      {
+        text: "SPIは1.25（1.0超のためスケジュール前倒し）、CPIは1.125（1.0超のためコスト順調）である。",
+        isCorrect: false,
+        explanation: "誤りです。分母と分子を逆にして計算しています（PV / EV や AC / EV は誤り）。"
+      },
+      {
+        text: "SPIは0.8（1.0未満のためスケジュール遅延）、CPIは1.125（1.0超のためコスト順調）である。",
+        isCorrect: false,
+        explanation: "誤りです。出来高（EV=80万円）に対して実コスト（AC=90万円）がかかっているため、コスト効率は悪化（CPI < 1）しています。"
+      },
+      {
+        text: "SPIは1.0（予定通り）、CPIは1.0（予算通り）である。",
+        isCorrect: false,
+        explanation: "誤りです。PV、EV、ACの値がそれぞれ異なるため、いずれも1.0にはなりません。"
+      }
+    ],
+    source: "PMBOKガイド ／ IPA システム監査技術者試験 午前Ⅱ 過去問ベース",
+    terms: [
+      { term: "PV / EV / AC", desc: "PV（Planned Value）は計画された作業の予算価値、EV（Earned Value）は完了した作業の計画価値（出来高）、AC（Actual Cost）は実際に要した費用です。" },
+      { term: "SPI と CPI", desc: "SPI（Schedule Performance Index = EV / PV）とCPI（Cost Performance Index = EV / AC）は、いずれも1.0以上であれば計画通り・計画以上、1.0未満であれば遅延・超過を示します。" }
+    ]
+  },
+  {
+    id: "AU-031",
+    category: "システム監査基準・管理基準",
+    examYear: "令和7年度秋期",
+    questionNo: "午前Ⅱ 問2（オリジナル頻出問題）",
+    question: "システム監査の計画立案から報告に至るプロセスにおいて、システム監査人が「監査調書」を作成する目的として、最も適切なものはどれか。",
+    choices: [
+      {
+        text: "実施した監査手続と入手した監査証拠、およびそれらに基づいて形成した監査人の評価・結論を記録し、監査の品質管理や後日の検証・説明責任に資するためである。",
+        isCorrect: true,
+        explanation: "正解です。監査調書は、監査が基準に従って適切に実施されたことを裏付ける記録であり、品質レビューや監査報告書の根拠となります。"
+      },
+      {
+        text: "監査対象部門の日常業務マニュアルとして利用できるよう、システム操作手順を網羅的にまとめるためである。",
+        isCorrect: false,
+        explanation: "誤りです。日常業務マニュアルの作成は運用部門や管理責任者の役割であり、監査調書の主目的ではありません。"
+      },
+      {
+        text: "監査対象システムに発見された脆弱性を、監査人が自らソースコードを書き換えて修正した記録を残すためである。",
+        isCorrect: false,
+        explanation: "誤りです。システム監査人は通常、本番システムの改修や設定変更を自ら実行しません。"
+      },
+      {
+        text: "監査対象部門の社員の勤務態度や人事評価を人事部へ通知するための査定表として作成する。",
+        isCorrect: false,
+        explanation: "誤りです。システム監査は統制やリスク・ガバナンスの評価を目的とするものであり、人事査定表ではありません。"
+      }
+    ],
+    source: "経済産業省「システム監査基準（令和5年4月改訂）」 ／ AU午前Ⅱ 重要頻出テーマ",
+    terms: [
+      { term: "監査調書（Audit Working Papers）", desc: "監査計画、実施した監査手続、入手した監査証拠、検討結果および結論を記録した文書・電子データの集合です。" },
+      { term: "監査証拠の保全・アクセス管理", desc: "監査調書には機密情報や重要データが含まれるため、改ざん防止や閲覧制限などの適切な管理が必要です。" }
+    ]
+  },
+  {
+    id: "AU-032",
+    category: "セキュリティ・クラウド監査",
+    examYear: "令和5年度秋期",
+    questionNo: "午前Ⅱ 問12（要確認・過去問ベース）",
+    question: "クラウド利用における「データ主権（Data Sovereignty）」および「データの所在地・越境移転」に関する監査上の着眼点として、適切なものはどれか。",
+    choices: [
+      {
+        text: "データが保管・処理・バックアップされる物理的地域（リージョン）や法域を把握し、自社のセキュリティ要件や個人情報保護法制・業界規制上の制約に適合しているかを確認する。",
+        isCorrect: true,
+        explanation: "正解です。クラウドでは意図せず別リージョンへ複製されたり、異なる法域の法令が適用されたりする可能性があるため、データ所在地や越境移転の管理が重要です。"
+      },
+      {
+        text: "クラウド事業者がデータセンターの所在地を非公開としている場合でも、法令上の規制や顧客との契約条件を確認する必要はない。",
+        isCorrect: false,
+        explanation: "誤りです。個人情報や重要業務データを扱う場合、保管場所や委託先・再委託先の所在地確認はガバナンス・コンプライアンス上重要です。"
+      },
+      {
+        text: "データの暗号化を行っていれば、どの国の法域に保存されても越境移転に関する法規制や契約制限は一切問題にならない。",
+        isCorrect: false,
+        explanation: "誤りです。暗号化の有無にかかわらず、法令や契約上の所在要件・移転制限を確認する必要があります。"
+      },
+      {
+        text: "マルチテナント型クラウドでは、他のテナントと論理的に分離されていれば、データ削除時の消去方式や証跡確認は不要である。",
+        isCorrect: false,
+        explanation: "誤りです。サービス終了時やデータ廃棄時の適切な消去・サニタイズや確認手段も重要な監査ポイントです。"
+      }
+    ],
+    source: "経済産業省「クラウドサービス利用のための情報セキュリティマネジメントガイドライン」 ／ IPA システム監査技術者試験 午前Ⅱ 過去問ベース",
+    terms: [
+      { term: "データ主権（Data Sovereignty）", desc: "データが物理的に存在する国や地域の法律・規制の適用を受けるという考え方です。" },
+      { term: "越境移転", desc: "個人データや業務データを国や地域を越えて外国にある第三者や自拠点等へ移転することであり、法規制や契約上の要件確認が必要です。" }
+    ]
+  },
+  {
+    id: "AU-033",
+    category: "内部統制・J-SOX",
+    examYear: "令和6年度秋期",
+    questionNo: "午前Ⅱ 問7（要確認・過去問ベース）",
+    question: "COBITフレームワークにおける「ITガバナンス」と「ITマネジメント」の違いに関する記述として、最も適切なものはどれか。",
+    choices: [
+      {
+        text: "ITガバナンスは取締役会や経営陣の責任領域であり、ステークホルダーのニーズを評価して方向性を定め、パフォーマンス・コンプライアンスを監視する。ITマネジメントは経営陣の方向性に沿ってIT部門等が活動の計画・構築・実行・監視を行う領域である。",
+        isCorrect: true,
+        explanation: "正解です。COBITでは、ガバナンスを「評価・方向付け・監視（EDM）」、マネジメントを「計画・構築・実行・監視（PBRM）」として明確に区分しています。"
+      },
+      {
+        text: "ITガバナンスは現場のシステム運用担当者が行う日々の障害対応を指し、ITマネジメントは株主総会での決算承認を指す。",
+        isCorrect: false,
+        explanation: "誤りです。役割と階層が逆になっています。"
+      },
+      {
+        text: "ITガバナンスとITマネジメントは同義であり、組織内の責任分担や意思決定プロセスの区別は設けられていない。",
+        isCorrect: false,
+        explanation: "誤りです。COBITでは両者の目的・担い手・活動サイクルを区別して整理しています。"
+      },
+      {
+        text: "ITガバナンスは情報システムの開発手法のみを対象とし、事業戦略との整合性やリスク管理は対象外である。",
+        isCorrect: false,
+        explanation: "誤りです。ITガバナンスは事業目標とITの整合（アライメント）、価値創出、リスク最適化、資源最適化などを重視します。"
+      }
+    ],
+    source: "ISACA「COBIT」フレームワーク ／ IPA システム監査技術者試験 午前Ⅱ 過去問ベース",
+    terms: [
+      { term: "ITガバナンス（EDM：Evaluate, Direct and Monitor）", desc: "経営陣・取締役会が関与し、ステークホルダーの期待を踏まえた目標設定・方向付けと監視を行う仕組みです。" },
+      { term: "ITマネジメント（PBRM：Plan, Build, Run and Monitor）", desc: "ガバナンスの方向性に沿って、実際の計画立案、構築・調達、運用・実行、監視を行う管理活動です。" }
+    ]
+  },
+  {
+    id: "AU-034",
+    category: "セキュリティ・アクセス制御",
+    examYear: "令和4年度秋期",
+    questionNo: "午前Ⅱ 問13（要確認・過去問ベース）",
+    question: "情報システムのアクセス管理における「RBAC（Role-Based Access Control：役割ベースアクセス制御）」の特徴として、適切なものはどれか。",
+    choices: [
+      {
+        text: "利用者個人に直接多数の個別権限を割り当てるのではなく、職務や役割（ロール）単位で権限をまとめて定義し、利用者にロールを割り当てることで権限管理の効率化と棚卸しの容易化を図る。",
+        isCorrect: true,
+        explanation: "正解です。異動や担当変更の際もロールの付け替えで権限変更ができるため、付与漏れや権限の残留を防ぎやすくなります。"
+      },
+      {
+        text: "アクセス要求のたびに、利用者の生体情報やパスワードを完全に無視して、すべてのリソースへの読み書き削除権限を自動付与する方式である。",
+        isCorrect: false,
+        explanation: "誤りです。最小権限の原則に反する説明です。"
+      },
+      {
+        text: "RBACを導入すれば、退職者や異動者のアカウント棚卸しや不要権限の削除は一切不要になる。",
+        isCorrect: false,
+        explanation: "誤りです。ロール定義自体の肥大化や誤ったロール付与が起こり得るため、定期的なアクセス権のレビュー・棚卸しは必要です。"
+      },
+      {
+        text: "利用者の役職ではなく、アクセスする時間帯のみを条件として許可・拒否を判定する方式をRBACと呼ぶ。",
+        isCorrect: false,
+        explanation: "誤りです。時間帯や場所・端末状態などの属性や文脈を動的に組み合わせて判定する考え方はABAC（属性ベースアクセス制御）やコンテキスト制御に関連します。"
+      }
+    ],
+    source: "IPA システム監査技術者試験 午前Ⅱ 過去問ベース ／ アクセス制御モデル",
+    terms: [
+      { term: "RBAC（Role-Based Access Control）", desc: "組織内の役割（ロール）に権限を紐づけ、ユーザーにロールを割り当てることでアクセス権限を管理する方式です。" },
+      { term: "アクセス権の定期棚卸し", desc: "人事異動や業務変更後に不要な権限が残っていないかを確認し、最小権限の状態を維持する統制活動です。" }
+    ]
+  },
+  {
+    id: "AU-035",
+    category: "システム監査基準・管理基準",
+    examYear: "令和6年度秋期",
+    questionNo: "午前Ⅱ 問2（要確認・過去問ベース）",
+    question: "システム監査報告書の作成および報告に関する記述として、最も適切なものはどれか。",
+    choices: [
+      {
+        text: "システム監査人は、監査手続によって得られた監査証拠に基づき、監査結果や指摘事項・改善提言を明確かつ客観的に記載して監査依頼者等に報告しなければならない。",
+        isCorrect: true,
+        explanation: "正解です。監査報告書は事実と証拠に基づく客観的な記載が求められ、指摘事項の背景・影響・改善に向けた提言を分かりやすく伝える必要があります。"
+      },
+      {
+        text: "監査対象部門の心証を害さないようにするため、重大な統制不備やリスクが認められた場合でも、報告書には記載せずに口頭で伝えるにとどめるべきである。",
+        isCorrect: false,
+        explanation: "誤りです。重要な指摘事項やリスクは正式な監査報告書に適切に記載し、責任ある立場へ報告する必要があります。"
+      },
+      {
+        text: "システム監査人は、監査報告書の提出と同時に監査業務のすべてが完結するため、その後の改善状況の確認（フォローアップ）については一切関与しない。",
+        isCorrect: false,
+        explanation: "誤りです。改善提言に対してどのように対応されたかを確認・評価するフォローアップもシステム監査の重要な要素です。"
+      },
+      {
+        text: "監査報告書には、監査の実施範囲や前提条件、制約事項を記載する必要はなく、結論のみを1行記せば十分である。",
+        isCorrect: false,
+        explanation: "誤りです。監査の対象・範囲・実施期間・基準・制約事項や結論の根拠が明確であることが重要です。"
+      }
+    ],
+    source: "経済産業省「システム監査基準（令和5年4月改訂）」基準6・基準7 ／ IPA システム監査技術者試験 午前Ⅱ 過去問ベース",
+    terms: [
+      { term: "指摘事項と改善提言", desc: "基準や規程に照らして不備やリスクが認められた点（指摘事項）と、その解消・リスク低減に向けた方向性（改善提言）を明確に区別して示すことが重要です。" },
+      { term: "フォローアップ監査", desc: "過去の監査で指摘・提言された事項について、改善計画が適切に実施・定着しているかを検証する監査活動です。" }
+    ]
+  }
+  ,
+  {
+    id: "AU-036",
+    category: "システム監査基準・管理基準",
+    examYear: "令和5年度秋期",
+    questionNo: "午前Ⅱ 問4（要確認・過去問ベース）",
+    question: "「システム監査基準（令和5年改訂）」における「品質管理（Quality Management）」に関する記述として、最も適切なものはどれか。",
+    choices: [
+      {
+        text: "システム監査業務の品質を確保するため、監査計画の策定、監査手続の実施、監査調書の作成、監査報告書の作成などの各段階において適切なレビューと監督を行う体制を整備・運用する。",
+        isCorrect: true,
+        explanation: "正解です。システム監査の信頼性を担保するため、監査チームの指導・監督や監査調書・報告書のレビューを通じた品質管理が求められます。"
+      },
+      {
+        text: "システム監査の品質管理は、監査対象部門の責任者が監査報告書の内容を事前承認し、不利な指摘を削除することで担保される。",
+        isCorrect: false,
+        explanation: "誤りです。事実確認（ファクトチェック）は行いますが、監査対象部門の意向で指摘事項を削除することは独立性・客観性の侵害にあたります。"
+      },
+      {
+        text: "経験豊富な主任監査人が単独で監査を実施する場合は、監査調書や監査報告書の品質レビューを一切省略してよい。",
+        isCorrect: false,
+        explanation: "誤りです。経験年数にかかわらず、見落としやバイアスを防ぐための品質管理手続が重要です。"
+      },
+      {
+        text: "外部の専門家を監査業務に起用した場合、その作業結果の品質管理責任はすべて外部専門家に移転し、システム監査人は確認責任を負わない。",
+        isCorrect: false,
+        explanation: "誤りです。外部専門家の作業結果についても、監査目的に適合しているかシステム監査人自身が評価・確認する責任を負います。"
+      }
+    ],
+    source: "経済産業省「システム監査基準（令和5年4月改訂）」基準2 専門的能力と品質管理 ／ IPA システム監査技術者試験 午前Ⅱ 過去問ベース",
+    terms: [
+      { term: "監査の品質管理", desc: "システム監査基準に準拠した監査が実施されているかを確保するため、計画・実施・調書・報告の各段階で実施する監督・レビューの仕組みです。" },
+      { term: "正当な注意義務（Due Professional Care）", desc: "システム監査人が専門家として通常期待される注意深さと技能をもって業務を遂行する義務です。" }
+    ]
+  },
+  {
+    id: "AU-037",
+    category: "システム監査基準・管理基準",
+    examYear: "令和4年度秋期",
+    questionNo: "午前Ⅱ 問1（要確認・過去問ベース）",
+    question: "システム監査における「リスクアプローチ（リスクベース監査）」の基本的な考え方として、最も適切なものはどれか。",
+    choices: [
+      {
+        text: "組織の目標達成を阻害するリスクの大きさと発生可能性を評価し、リスクが高い領域に監査資源（時間・人員・検証深度）を重点的に配分する。",
+        isCorrect: true,
+        explanation: "正解です。限られた監査資源で最大限の監査効果を得るため、リスク評価に基づいて監査対象・範囲・手続の深度を決定するのがリスクアプローチです。"
+      },
+      {
+        text: "過去5年間に一度も障害が発生していないシステム領域のみを監査対象とし、新規導入や変更が多い領域はリスクが不確定なため除外する。",
+        isCorrect: false,
+        explanation: "誤りです。新規導入や大規模変更が行われた領域は一般にリスクが高くなるため、優先的な監査対象となります。"
+      },
+      {
+        text: "すべての情報システムと業務プロセスに対し、リスクの大小にかかわらず毎年まったく同一の項目数・サンプル数で均等に監査を実施する。",
+        isCorrect: false,
+        explanation: "誤りです。均等配分は効率性を欠き、重大リスクの見落としにつながる恐れがあります。"
+      },
+      {
+        text: "リスクの受容・低減・移転・回避といったリスク対応方針の決定は、すべてシステム監査人が単独で決定して現場へ指示する。",
+        isCorrect: false,
+        explanation: "誤りです。リスク対応方針の決定責任は経営陣および管理責任者にあります。"
+      }
+    ],
+    source: "経済産業省「システム監査基準」 ／ IPA システム監査技術者試験 午前Ⅱ 過去問ベース",
+    terms: [
+      { term: "リスクアプローチ（リスクベース監査）", desc: "リスク評価（影響度と発生可能性の分析）を起点として監査計画を立案し、重要リスク領域へ重点的に監査手続を適用する手法です。" },
+      { term: "固有リスクと残余リスク", desc: "固有リスクは統制がない状態でのリスク、残余リスクは統制を適用した後に残るリスクを指します。" }
+    ]
+  },
+  {
+    id: "AU-038",
+    category: "内部統制・J-SOX",
+    examYear: "令和6年度秋期",
+    questionNo: "午前Ⅱ 問8（要確認・過去問ベース）",
+    question: "業務処理を外部のクラウド事業者やアウトソーシング先（受託会社）へ委託している場合、委託会社側の内部統制評価やシステム監査において活用される保証報告書の国際的・国内的枠組みに関する記述として、適切なものはどれか。",
+    choices: [
+      {
+        text: "受託会社の内部統制の整備状況だけでなく、一定期間にわたる運用状況の有効性まで評価・保証した報告書（SOC1 Type2報告書や監査・保証実務委員会実務指針第86号のType2報告書など）を入手して確認する。",
+        isCorrect: true,
+        explanation: "正解です。Type1は「特定時点の整備状況」、Type2は「一定期間の整備状況および運用状況の有効性」を対象としています。"
+      },
+      {
+        text: "Type1報告書は一定期間の運用状況の有効性を保証するものであり、Type2報告書は特定時点のデザイン（整備状況）のみを記述したものである。",
+        isCorrect: false,
+        explanation: "誤りです。Type1とType2の説明が逆になっています。"
+      },
+      {
+        text: "受託会社からSOC報告書を入手すれば、報告書に記載されている「委託会社側で実施すべき補完的統制（CUEC）」の確認は一切不要となる。",
+        isCorrect: false,
+        explanation: "誤りです。受託会社の統制が有効に機能する前提として求められる「委託会社側の補完的統制（CUEC）」が自社で整備・運用されているかを確認する必要があります。"
+      },
+      {
+        text: "再委託先（サブサービス機関）が存在する場合、カーブアウト方式（除外方式）で作成された報告書であっても、再委託先の統制確認は不要である。",
+        isCorrect: false,
+        explanation: "誤りです。カーブアウト方式では再委託先の統制が評価範囲から除外されているため、重要な業務を担う再委託先については別途評価が必要です。"
+      }
+    ],
+    source: "日本公認会計士協会「監査・保証実務委員会実務指針第86号」 ／ AICPA SOC1・SOC2 ／ IPA システム監査技術者試験 午前Ⅱ 過去問ベース",
+    terms: [
+      { term: "Type1報告書 と Type2報告書", desc: "Type1は特定基準日における内部統制の「整備状況」の評価、Type2は一定期間における「整備状況および運用状況」の有効性評価を含む報告書です。" },
+      { term: "CUEC（Complementary User Entity Controls：委託会社の補完的統制）", desc: "受託会社の統制目的を達成するために、委託会社（利用者）側で実施することが前提とされている統制活動です。" }
+    ]
+  },
+  {
+    id: "AU-039",
+    category: "内部統制・J-SOX",
+    examYear: "令和5年度秋期",
+    questionNo: "午前Ⅱ 問8（要確認・過去問ベース）",
+    question: "「財務報告に係る内部統制の評価及び監査の基準（令和5年改訂 J-SOX）」において強調された改訂ポイントの一つとして、最も適切なものはどれか。",
+    choices: [
+      {
+        text: "経営者による評価範囲の決定に当たり、単に「売上高等のおおむね2/3」といった機械的・画一的な数値基準のみに依拠するのではなく、財務報告の信頼性に及ぼす影響の重要性を踏まえたリスクベースのアプローチを徹底する。",
+        isCorrect: true,
+        explanation: "正解です。令和5年改訂では、従来の数値基準（2/3ルール等）の機械的適用による評価範囲外の虚偽記載リスクを防ぐため、リスクに基づく評価範囲の決定が明確化されました。"
+      },
+      {
+        text: "ITを利用した内部統制の評価はすべて任意となり、会計システムへのアクセス管理や変更管理の評価は不要とされた。",
+        isCorrect: false,
+        explanation: "誤りです。むしろITの高度化・サイバーリスクの増大に伴い、IT統制やサイバーセキュリティに関するリスク評価の重要性が重視されています。"
+      },
+      {
+        text: "経営者による内部統制報告書と監査人による内部統制監査報告書を廃止し、年1回の自己申告のみとする制度に変更された。",
+        isCorrect: false,
+        explanation: "誤りです。内部統制報告制度の枠組み自体は維持され、実効性の向上が図られています。"
+      },
+      {
+        text: "評価範囲の決定プロセスについて、監査人との事前協議や根拠の文書化は不要とされた。",
+        isCorrect: false,
+        explanation: "誤りです。評価範囲の決定方法および根拠については、適切に文書化し、必要に応じて監査人と協議することが求められます。"
+      }
+    ],
+    source: "金融庁「財務報告に係る内部統制の評価及び監査の基準並びに同実施基準の改訂について（令和5年4月）」 ／ IPA システム監査技術者試験 午前Ⅱ 過去問ベース",
+    terms: [
+      { term: "改訂J-SOX（令和5年改訂）", desc: "評価範囲の機械的選定（2/3基準等）の見直し、IT環境の変化・サイバーセキュリティリスクへの対応、三様監査の連携強化などが盛り込まれました。" },
+      { term: "三様監査", desc: "監査役等監査、内部監査、会計監査人（外部監査）の3者が情報交換や連携を行い、監査の効率性と実効性を高める枠組みです。" }
+    ]
+  },
+  {
+    id: "AU-040",
+    category: "内部統制・J-SOX",
+    examYear: "令和4年度秋期",
+    questionNo: "午前Ⅱ 問7（要確認・過去問ベース）",
+    question: "組織のガバナンス・リスクマネジメント・内部統制における「3線モデル（Three Lines Model：旧3つのディフェンスライン）」の役割分担として、適切なものはどれか。",
+    choices: [
+      {
+        text: "第1線は業務部門・現場管理者による日常的なリスク管理と統制の実施、第2線はリスク管理部門やコンプライアンス・セキュリティ部門による専門的支援とモニタリング、第3線は内部監査部門による独立かつ客観的なアシュアランスと助言を担う。",
+        isCorrect: true,
+        explanation: "正解です。第1線（現業部門）、第2線（管理・牽制部門）、第3線（独立した内部監査部門）がそれぞれの役割を果たし、統治機関（取締役会等）へ報告します。"
+      },
+      {
+        text: "第1線は外部の会計監査人、第2線は株主総会、第3線は現場のシステム開発担当者を指す。",
+        isCorrect: false,
+        explanation: "誤りです。外部監査人は3線モデルの組織内ラインの外側に位置する外部保証提供者です。"
+      },
+      {
+        text: "第3線である内部監査部門は、第1線の業務効率を高めるため、システム開発の承認権限や運用変更の実行権限を直接保有する。",
+        isCorrect: false,
+        explanation: "誤りです。第3線は業務執行（第1線・第2線）から独立していなければならず、業務の決定権や実行権限を持ちません。"
+      },
+      {
+        text: "第2線が設置されている組織では、第1線の現場部門はリスク管理や内部統制の遵守責任を負わなくてよい。",
+        isCorrect: false,
+        explanation: "誤りです。リスクの一次的な所有・管理責任は常に業務を遂行する第1線にあります。"
+      }
+    ],
+    source: "IIA（内部監査人協会）「3線モデル（The Three Lines Model）」 ／ IPA システム監査技術者試験 午前Ⅱ 過去問ベース",
+    terms: [
+      { term: "3線モデル（Three Lines Model）", desc: "組織の目標達成と強固なガバナンス・リスク管理を実現するため、第1線（業務執行）、第2線（専門支援・監視）、第3線（独立した内部監査）の責任を整理したフレームワークです。" },
+      { term: "第3線の独立性", desc: "内部監査部門が経営執行ラインから独立し、統治機関（取締役会・監査委員会等）への直接的な報告経路を持つことが重視されます。" }
+    ]
+  },
+  {
+    id: "AU-041",
+    category: "監査技法・CAAT",
+    examYear: "令和5年度秋期",
+    questionNo: "午前Ⅱ 問6（要確認・過去問ベース）",
+    question: "CAAT（コンピュータ利用監査技法）の一つである「統合テストファシリティ法（ITF：Integrated Test Facility）」の説明として、適切なものはどれか。",
+    choices: [
+      {
+        text: "本番システム内に架空の部門・取引先などのテスト用マスタ（ダミーエンティティ）をあらかじめ設けておき、通常の本番データと混在させてテストデータを処理させ、処理結果を検証する。",
+        isCorrect: true,
+        explanation: "正解です。ITF法は本番システムを止めずに実際の稼働環境でテストできる利点がありますが、テストデータが実際の財務諸表や在庫・請求に影響しないよう除外・相殺処理が不可欠です。"
+      },
+      {
+        text: "本番システムとは完全に切り離されたテスト環境に本番データのコピーを移行し、過去1年分の取引を一括再計算する。",
+        isCorrect: false,
+        explanation: "誤りです。それはオフラインでのテスト環境検証や並行シミュレーションに近い手法です。"
+      },
+      {
+        text: "プログラムの実行経路をすべて網羅するようにソースコードの分岐条件を自動生成するホワイトボックステストツールである。",
+        isCorrect: false,
+        explanation: "誤りです。単体テストのカバレッジ計測ツールの説明です。"
+      },
+      {
+        text: "データベースのアクセスログから、営業時間外にログインした管理者IDの一覧をSQLで抽出する技法である。",
+        isCorrect: false,
+        explanation: "誤りです。汎用監査ソフトウェア（GAS）等を用いたデータ抽出・分析技法の説明です。"
+      }
+    ],
+    source: "IPA システム監査技術者試験 午前Ⅱ 過去問ベース ／ システム監査技法",
+    terms: [
+      { term: "ITF法（統合テストファシリティ法）", desc: "本番環境内に架空のテスト用実体（ダミー口座やダミー支店）を設け、本番稼働中のシステムにテストデータを流して処理ロジックを検証する技法です。" },
+      { term: "ITF法のリスク管理", desc: "ダミーデータによる処理結果が実際の会計集計や外部発注・入金処理に混入しないよう、確実なデータ分離・取消処理の統制が必要です。" }
+    ]
+  },
+  {
+    id: "AU-042",
+    category: "セキュリティ・クラウド監査",
+    examYear: "令和4年度秋期",
+    questionNo: "午前Ⅱ 問11（要確認・過去問ベース）",
+    question: "クラウドセキュリティにおいて、仮想サーバやコンテナの環境を変更・改修する際、稼働中のサーバに直接パッチを当てて設定変更するのではなく、新しいイメージを再構築して古いインスタンスと丸ごと入れ替える設計・運用アプローチはどれか。",
+    choices: [
+      {
+        text: "イミュータブルインフラストラクチャ（Immutable Infrastructure）",
+        isCorrect: true,
+        explanation: "正解です。一度構築したサーバ環境を変更不可（イミュータブル）とし、更新時はコード化されたテンプレート（IaC）から新規構築して差し替えることで、構成ドリフトや手作業ミスを防ぎます。"
+      },
+      {
+        text: "シャドーIT（Shadow IT）",
+        isCorrect: false,
+        explanation: "誤りです。IT部門の許可なく利用されるIT機器やクラウドサービスのことです。"
+      },
+      {
+        text: "BYOD（Bring Your Own Device）",
+        isCorrect: false,
+        explanation: "誤りです。従業員が個人所有の端末を業務に利用する形態のことです。"
+      },
+      {
+        text: "フォールトトレラント（Fault Tolerant）",
+        isCorrect: false,
+        explanation: "誤りです。システムの一部に障害が発生しても、冗長化などにより正常な処理を継続できる耐障害性設計のことです。"
+      }
+    ],
+    source: "IPA システム監査技術者試験 午前Ⅱ 過去問ベース ／ クラウドネイティブ運用",
+    terms: [
+      { term: "イミュータブルインフラストラクチャ", desc: "稼働中のサーバへのログイン・手動変更を排除し、変更が必要な場合は新しい環境イメージを作成して入れ替える運用手法です。" },
+      { term: "構成ドリフト（Configuration Drift）", desc: "手動での設定変更や緊急パッチ適用が積み重なることで、本来の設計定義（コード）と本番環境の実際の設定が食い違ってしまう現象です。" }
+    ]
+  },
+  {
+    id: "AU-043",
+    category: "セキュリティ・アクセス制御",
+    examYear: "令和6年度秋期",
+    questionNo: "午前Ⅱ 問14（要確認・過去問ベース）",
+    question: "複数のクラウドサービスや社内アプリケーション間で、1回の認証によって各サービスへログインできるようにする「シングルサインオン（SSO）」の実現方式のうち、認証情報（アサーション）をXML形式でやり取りする標準プロトコルはどれか。",
+    choices: [
+      {
+        text: "SAML（Security Assertion Markup Language）",
+        isCorrect: true,
+        explanation: "正解です。SAMLはIdP（Identity Provider）とSP（Service Provider）の間で認証・認可情報をXML形式のSAMLアサーションとして交換する企業向けSSOの標準規格です。"
+      },
+      {
+        text: "SNMP（Simple Network Management Protocol）",
+        isCorrect: false,
+        explanation: "誤りです。SNMPはネットワーク機器やサーバの監視・管理を行うためのプロトコルです。"
+      },
+      {
+        text: "SMTP（Simple Mail Transfer Protocol）",
+        isCorrect: false,
+        explanation: "誤りです。SMTPは電子メールを送信・転送するためのプロトコルです。"
+      },
+      {
+        text: "SFTP（SSH File Transfer Protocol）",
+        isCorrect: false,
+        explanation: "誤りです。SFTPはSSHを利用して暗号化された通信経路でファイル転送を行うプロトコルです。"
+      }
+    ],
+    source: "IPA システム監査技術者試験 午前Ⅱ 過去問ベース ／ 認証・ID管理技術",
+    terms: [
+      { term: "SAML（Security Assertion Markup Language）", desc: "異なるセキュリティドメイン間で認証情報を連携するためのXMLベースの標準規格で、SaaSのSSOに広く使われます。" },
+      { term: "OIDC（OpenID Connect）", desc: "OAuth 2.0を拡張した認証プロトコルで、JSON形式（JWT：IDトークン）を用いてモバイルアプリやWebサービスのSSOを実現します。" }
+    ]
+  },
+  {
+    id: "AU-044",
+    category: "セキュリティ・最新技術",
+    examYear: "令和5年度秋期",
+    questionNo: "午前Ⅱ 問13（要確認・過去問ベース）",
+    question: "サイバー攻撃や内部不正によるインシデントの早期検知・対応を目的に、エンドポイント（PCやサーバ）の操作・プロセス挙動・通信ログを継続的に監視し、不審な振る舞いを検知した際に端末のネットワーク隔離などを迅速に行うソリューションはどれか。",
+    choices: [
+      {
+        text: "EDR（Endpoint Detection and Response）",
+        isCorrect: true,
+        explanation: "正解です。従来のEPP（ウイルス対策ソフト）が侵入前の防御を主目的とするのに対し、EDRは侵入後の不審な挙動の検知・調査・封じ込め（隔離）を担います。"
+      },
+      {
+        text: "WAF（Web Application Firewall）",
+        isCorrect: false,
+        explanation: "誤りです。WAFはWebアプリケーションの前面に配置し、SQLインジェクションやXSSなどのWeb攻撃を検知・遮断する仕組みです。"
+      },
+      {
+        text: "UPS（Uninterruptible Power Supply）",
+        isCorrect: false,
+        explanation: "誤りです。UPSは停電時に一定時間電力を供給する無停電電源装置です。"
+      },
+      {
+        text: "MDM（Mobile Device Management）",
+        isCorrect: false,
+        explanation: "誤りです。MDMはスマートフォンやタブレットなどのモバイル端末の設定管理・リモートロック・ワイプを行う管理ツールです。"
+      }
+    ],
+    source: "IPA「サイバーセキュリティ経営ガイドライン」 ／ IPA システム監査技術者試験 午前Ⅱ 過去問ベース",
+    terms: [
+      { term: "EPP と EDR", desc: "EPP（Endpoint Protection Platform）は既知マルウェアの侵入防止（入口対策）、EDRは侵入後の挙動監視・検知・隔離・調査（出口・事後対応）を担います。" },
+      { term: "XDR（Extended Detection and Response）", desc: "エンドポイントだけでなく、ネットワーク、メール、クラウドなどのログを横断的に相関分析して脅威を検知・対応する仕組みです。" }
+    ]
+  },
+  {
+    id: "AU-045",
+    category: "AIガバナンス・情報管理",
+    examYear: "令和6年度秋期",
+    questionNo: "午前Ⅱ 問10（要確認・過去問ベース）",
+    question: "機械学習・AIシステムのガバナンスと監査において、学習データの偏りやアルゴリズムの設計に起因して特定の属性（性別・年齢・人種など）に対して不公平な判定結果が生じるリスク、およびその判定根拠を人間が理解・検証できるようにする技術領域の組合せとして、適切なものはどれか。",
+    choices: [
+      {
+        text: "リスク：AIバイアス（アルゴリズムバイアス） ／ 技術領域：XAI（Explainable AI：説明可能なAI）",
+        isCorrect: true,
+        explanation: "正解です。学習データの偏り等による不公平性はAIバイアスと呼ばれ、AIの判断根拠を可視化・説明する技術領域がXAI（説明可能なAI）です。"
+      },
+      {
+        text: "リスク：SQLインジェクション ／ 技術領域：CDN（Content Delivery Network）",
+        isCorrect: false,
+        explanation: "誤りです。Webアプリケーションの脆弱性とコンテンツ配信網の組合せであり、AIの公平性・説明可能性とは異なります。"
+      },
+      {
+        text: "リスク：DNSキャッシュポイズニング ／ 技術領域：RAID（Redundant Arrays of Inexpensive Disks）",
+        isCorrect: false,
+        explanation: "誤りです。名前解決への攻撃とストレージ冗長化技術の組合せです。"
+      },
+      {
+        text: "リスク：バッファオーバーフロー ／ 技術領域：VLAN（Virtual LAN）",
+        isCorrect: false,
+        explanation: "誤りです。メモリ破壊脆弱性と仮想ネットワーク分割技術の組合せです。"
+      }
+    ],
+    source: "経済産業省・総務省「AI事業者ガイドライン」 ／ ISO/IEC 42001（AIマネジメントシステム） ／ IPA システム監査技術者試験 午前Ⅱ 過去問ベース",
+    terms: [
+      { term: "AIバイアス（公平性リスク）", desc: "学習データに含まれる過去の偏見やサンプルの不均衡などにより、AIの出力が特定のグループに不利益・差別的な結果をもたらすリスクです。" },
+      { term: "XAI（Explainable AI：説明可能なAI）", desc: "ブラックボックス化しやすいAIの予測・判断について、どの特徴量がどの程度影響したか等を人間が解釈可能な形で提示するアプローチです。" }
+    ]
+  },
+  {
+    id: "AU-046",
+    category: "法務・コンプライアンス",
+    examYear: "令和5年度秋期",
+    questionNo: "午前Ⅱ 問23（要確認・過去問ベース）",
+    question: "不正競争防止法における「営業秘密」として法的保護を受けるために満たすべき3つの要件（3要件）の組合せとして、正しいものはどれか。",
+    choices: [
+      {
+        text: "秘密管理性、有用性、非公知性",
+        isCorrect: true,
+        explanation: "正解です。秘密として管理されていること（秘密管理性）、事業活動に有用な技術上・営業上の情報であること（有用性）、公然と知られていないこと（非公知性）の3要件すべてを満たす必要があります。"
+      },
+      {
+        text: "機密性、完全性、可用性",
+        isCorrect: false,
+        explanation: "誤りです。これらは情報セキュリティの3要素（CIA）です。"
+      },
+      {
+        text: "新規性、進歩性、産業上の利用可能性",
+        isCorrect: false,
+        explanation: "誤りです。これらは特許法における特許要件です。"
+      },
+      {
+        text: "真正性、責任追跡性、否認防止",
+        isCorrect: false,
+        explanation: "誤りです。これらは情報セキュリティの付加的特性（JIS Q 27000等）です。"
+      }
+    ],
+    source: "不正競争防止法 第2条第6項 ／ 経済産業省「営業秘密管理指針」 ／ IPA システム監査技術者試験 午前Ⅱ 過去問ベース",
+    terms: [
+      { term: "秘密管理性", desc: "アクセス制限（パスワード・閲覧権限設定）やマル秘表示などにより、従業員や取引先が「これは秘密情報である」と明確に認識できる状態で管理されていることです。" },
+      { term: "限定提供データ", desc: "営業秘密の3要件を満たさない場合でも、特定の相手に限定して提供される電磁的データ（ビッグデータ等）を不正取得・使用から保護する不正競争防止法上の制度です。" }
+    ]
+  },
+  {
+    id: "AU-047",
+    category: "法務・コンプライアンス",
+    examYear: "令和4年度秋期",
+    questionNo: "午前Ⅱ 問23（要確認・過去問ベース）",
+    question: "電子帳簿保存法における「電子取引データ保存」に関する監査上の確認事項として、最も適切なものはどれか。",
+    choices: [
+      {
+        text: "電子メールやWebサイト経由で授受した請求書・領収書等の電子取引データについて、改ざん防止のための措置（タイムスタンプ付与や訂正削除の履歴が残るシステム・規程の運用）および検索機能（日付・金額・取引先）の確保など所定の要件に従って保存されているかを確認する。",
+        isCorrect: true,
+        explanation: "正解です。電子取引で授受した取引情報は、原則として電子データのまま真実性・可視性の要件を満たして保存する必要があります。"
+      },
+      {
+        text: "WebサイトからダウンロードしたPDF請求書は、紙に印刷してファイルに綴じて保管すれば、元のPDFデータは即座に削除してよい。",
+        isCorrect: false,
+        explanation: "誤りです。電子取引データは原則としてデータ保存が必要であり、紙に出力した書面のみでの保存（データ破棄）は認められません（猶予措置等の適用がある場合を除く）。"
+      },
+      {
+        text: "タイムスタンプを付与していれば、ファイル名や索引簿に取引年月日・取引金額・取引先を記録する検索要件は一切不要となる。",
+        isCorrect: false,
+        explanation: "誤りです。真実性要件（タイムスタンプ等）と可視性要件（検索機能の確保・見読性の確保）はそれぞれ満たす必要があります。"
+      },
+      {
+        text: "電子帳簿保存法は資本金1億円以上の大企業のみに適用され、中小企業や個人事業主は対象外である。",
+        isCorrect: false,
+        explanation: "誤りです。法人・個人を問わず、所得税・法人税の保存義務者が行う電子取引が対象となります。"
+      }
+    ],
+    source: "国税庁「電子帳簿保存法一問一答」 ／ IPA システム監査技術者試験 午前Ⅱ 過去問ベース",
+    terms: [
+      { term: "真実性の確保", desc: "タイムスタンプの付与、履歴が残るシステムでの授受・保存、または正当な理由のない訂正・削除の防止に関する事務処理規程の備付け・運用によって担保されます。" },
+      { term: "可視性の確保", desc: "ディスプレイ・プリンタ等での速やかな出力（見読性）と、取引年月日・取引金額・取引先で検索できる機能（検索要件）の確保を指します。" }
+    ]
+  },
+  {
+    id: "AU-048",
+    category: "システム運用・BCP/DR",
+    examYear: "令和5年度秋期",
+    questionNo: "午前Ⅱ 問18（要確認・過去問ベース）",
+    question: "システム運用の変更管理（Change Management）プロセスに関するシステム監査において、最も重視すべき統制上の着眼点はどれか。",
+    choices: [
+      {
+        text: "すべての本番環境への変更が事前に起票・影響評価・承認された上で実施されており、承認記録のない無許可変更（バイパス変更）が存在しないことを変更記録と本番反映ログの突合により確認する。",
+        isCorrect: true,
+        explanation: "正解です。変更管理では「承認された変更のみが正しく反映されているか（網羅性と正当性）」を検証するため、承認台帳と本番システムの変更ログを突合します。"
+      },
+      {
+        text: "緊急障害対応の迅速性を最優先するため、緊急変更については事後のレビューや承認記録の保管も一切不要とする。",
+        isCorrect: false,
+        explanation: "誤りです。緊急変更であっても、事後に変更内容の妥当性検証と正式な承認記録を残す統制が不可欠です。"
+      },
+      {
+        text: "プログラム開発担当者が自ら変更申請を起票し、自ら承認し、本番環境へのリリース作業まで単独で完結できる権限を付与する。",
+        isCorrect: false,
+        explanation: "誤りです。開発と本番移行・承認の職務分離（SoD）ができておらず、不正プログラム混入や誤リリースを防ぐことができません。"
+      },
+      {
+        text: "切り戻し（ロールバック）手順の事前準備は、変更失敗時の復旧時間を延ばすため作成しない。",
+        isCorrect: false,
+        explanation: "誤りです。変更失敗時に迅速かつ安全に元の状態へ戻すため、切り戻し手順の事前策定と検証は重要な統制項目です。"
+      }
+    ],
+    source: "経済産業省「システム管理基準」 ／ ITIL ／ IPA システム監査技術者試験 午前Ⅱ 過去問ベース",
+    terms: [
+      { term: "緊急変更（Emergency Change）", desc: "重大な障害復旧や緊急の脆弱性対応のために通常の承認フローを短縮して実施する変更であり、事後承認と監査証跡の保全が必須です。" },
+      { term: "本番反映ログとの突合", desc: "承認済みの変更申請書一覧と、本番環境のプログラムライブラリ更新履歴・デプロイログを突き合わせ、無承認変更がないかを検証する監査手続です。" }
+    ]
+  },
+  {
+    id: "AU-049",
+    category: "ITサービスマネジメント",
+    examYear: "令和6年度秋期",
+    questionNo: "午前Ⅱ 問17（要確認・過去問ベース）",
+    question: "SLA（Service Level Agreement：サービスレベル合意書）に基づくサービスレベル管理（SLM）に関する記述として、適切なものはどれか。",
+    choices: [
+      {
+        text: "サービス提供者と顧客（利用者）の間で合意したサービス品質指標（可用性、応答時間、サポート対応時間等）の達成状況を定期的に測定・報告し、未達項目があれば原因分析と改善計画を策定する（PDCAサイクル）。",
+        isCorrect: true,
+        explanation: "正解です。SLAは締結して終わりではなく、実測値のモニタリング・レビューと継続的改善（SLM）を回すことが重要です。"
+      },
+      {
+        text: "SLAの目標値は、システム運用の実態やコストに関わらず、すべての項目で常に「100%稼働・遅延ゼロ」と設定しなければならない。",
+        isCorrect: false,
+        explanation: "誤りです。過剰な目標設定はコスト増大を招くため、業務要件とコストのバランスを考慮した現実的かつ測定可能な指標（SMART基準等）を設定します。"
+      },
+      {
+        text: "SLAは内部のIT部門と業務部門の間（社内SLA）では締結できず、必ず外部ベンダーとの契約書としてのみ作成される。",
+        isCorrect: false,
+        explanation: "誤りです。社内情報システム部門と利用部門の間でも、期待値のすり合わせとサービス品質管理のためにSLAが活用されます。"
+      },
+      {
+        text: "サービスレベルが未達であった場合、原因の究明や再発防止策の検討は行わず、違約金の支払いのみで改善活動を終了する。",
+        isCorrect: false,
+        explanation: "誤りです。SLMの目的はペナルティ徴収ではなく、継続的なサービス品質の維持・向上にあります。"
+      }
+    ],
+    source: "JIS Q 20000-1（ITサービスマネジメントシステム） ／ IPA システム監査技術者試験 午前Ⅱ 過去問ベース",
+    terms: [
+      { term: "SLM（Service Level Management）", desc: "顧客と合意したサービスレベルを維持・改善するため、SLAの締結、実績の監視・測定、報告、レビューを継続的に行うプロセスです。" },
+      { term: "OLA（Operational Level Agreement）", desc: "SLAで約束したサービス水準を達成するために、組織内の関連部門間（運用チーム、ネットワークチーム、ヘルプデスク等）で結ぶ内部の運用合意です。" }
+    ]
+  },
+  {
+    id: "AU-050",
+    category: "システム開発・プロジェクト管理",
+    examYear: "令和6年度秋期",
+    questionNo: "午前Ⅱ 問20（要確認・過去問ベース）",
+    question: "システム開発プロジェクトにおける「スコープクリープ（Scope Creep）」の監査上のリスクと対策に関する記述として、適切なものはどれか。",
+    choices: [
+      {
+        text: "スコープクリープとは、正式な変更管理手続やコスト・スケジュールへの影響評価を経ないまま、要件や機能追加がなし崩し的に膨らむ現象であり、納期遅延や品質低下を招くため変更管理委員会（CCB）等による統制が必要である。",
+        isCorrect: true,
+        explanation: "正解です。無秩序な仕様追加（スコープクリープ）を防ぐには、ベースラインの確立と公式な変更管理プロセスの徹底が不可欠です。"
+      },
+      {
+        text: "スコープクリープとは、プロジェクト開始前にWBSを詳細に分解しすぎて作業項目が増える現象であり、WBSを作成しないことで防止できる。",
+        isCorrect: false,
+        explanation: "誤りです。WBSを作成しないことはむしろ範囲の曖昧さを招き、スコープクリープの原因になります。"
+      },
+      {
+        text: "アジャイル開発では、スプリントの途中であってもプロダクトオーナーの承認なしに開発者が自由に仕様を追加・変更することが推奨される。",
+        isCorrect: false,
+        explanation: "誤りです。アジャイル開発でもバックログの優先順位付けやスプリント内の合意形成など、規律ある変更管理が行われます。"
+      },
+      {
+        text: "スコープクリープが発生すると、開発工数は増えるもののテスト工程の工数は自動的に減少するため、全体の納期には影響しない。",
+        isCorrect: false,
+        explanation: "誤りです。機能追加に伴い設計・実装・テストのすべてが増大し、納期遅延やテスト不足による品質劣化を引き起こします。"
+      }
+    ],
+    source: "PMBOKガイド ／ IPA システム監査技術者試験 午前Ⅱ 過去問ベース",
+    terms: [
+      { term: "スコープクリープ（Scope Creep）", desc: "時間・コスト・資源の調整や正式な承認を伴わずに、プロジェクトの作業範囲（スコープ）が制御不能な形で拡大していく現象です。" },
+      { term: "スコープベースライン", desc: "承認されたプロジェクト・スコープ記述書、WBS、およびWBS辞書から構成され、変更管理の基準となる合意事項です。" }
+    ]
+  },
+  {
+    id: "AU-051",
+    category: "システム開発・プロジェクト管理",
+    examYear: "令和5年度秋期",
+    questionNo: "午前Ⅱ 問16（要確認・過去問ベース）",
+    question: "システム開発における「受入テスト（UAT：User Acceptance Testing）」の監査上の着眼点として、最も適切なものはどれか。",
+    choices: [
+      {
+        text: "開発ベンダー任せにするのではなく、発注側（利用部門）が主体となって業務要件・非機能要件の充足性や異常系・例外処理を含むテスト計画・合格基準を定め、実施結果と残存課題の解決状況を承認しているかを確認する。",
+        isCorrect: true,
+        explanation: "正解です。受入テストは発注側（ユーザー部門）が「本番稼働してよい品質・業務適合性があるか」を判断する最終関門であり、利用者主体の計画・評価・承認が重要です。"
+      },
+      {
+        text: "単体テストと結合テストを開発ベンダーが完了していれば、受入テストはすべて省略して直ちに本番移行してよい。",
+        isCorrect: false,
+        explanation: "誤りです。ベンダー側のテストは仕様書通りの動作確認が中心であり、実際の業務運用に適合しているかを確認する受入テストは省略できません。"
+      },
+      {
+        text: "受入テストのテストデータは、本番稼働後に問題が起きないよう、正常系のデータのみを用いて異常系データのテストは行わない。",
+        isCorrect: false,
+        explanation: "誤りです。業務上の例外処理やエラー時の挙動確認（異常系）も含めて検証する必要があります。"
+      },
+      {
+        text: "受入テストで重大なバグ（未解決の重大インシデント）が残っていても、当初のリリース予定日を優先して無条件で合格判定を出すべきである。",
+        isCorrect: false,
+        explanation: "誤りです。合格基準を満たさないまま本番移行すると重大障害につながるため、改修または暫定回避策とリスク受容の正式承認が必要です。"
+      }
+    ],
+    source: "経済産業省「システム管理基準」 ／ IPA「非機能要求グレード」 ／ IPA システム監査技術者試験 午前Ⅱ 過去問ベース",
+    terms: [
+      { term: "受入テスト（UAT）", desc: "発注側（利用者・業務部門）が主体となり、システムが業務要件・契約要件・非機能要件を満たし本番利用可能かを検証・承認するテストです。" },
+      { term: "移行判定会議（Go/No-Go判定）", desc: "テスト完了状況、残存課題、移行リハーサル結果、切り戻し計画などを評価し、本番切替の可否を正式に意思決定する場です。" }
+    ]
+  },
+  {
+    id: "AU-052",
+    category: "セキュリティ・最新技術",
+    examYear: "令和7年度秋期",
+    questionNo: "午前Ⅱ 問13（要確認・過去問ベース）",
+    question: "組織のセキュリティ運用を高度化する「SOAR（Security Orchestration, Automation and Response）」の主な機能・目的として、最も適切なものはどれか。",
+    choices: [
+      {
+        text: "SIEMなどから検知されたセキュリティアラートに対し、あらかじめ定義した対応手順（プレイブック）に基づいてトリアージ、脅威情報の照会、端末隔離などのインシデント対応を自動化・オーケストレーションする。",
+        isCorrect: true,
+        explanation: "正解です。SOARは複数のセキュリティツールを連携（オーケストレーション）させ、定型的な分析・初動対応を自動化することで、SOCアナリストの負荷軽減と対応時間短縮（MTTR短縮）を図ります。"
+      },
+      {
+        text: "企業の財務諸表データを自動作成し、電子帳簿保存法に基づいて税務署へ電子申告する会計ソフトウェアである。",
+        isCorrect: false,
+        explanation: "誤りです。会計・税務申告ソフトウェアの説明であり、セキュリティ運用基盤ではありません。"
+      },
+      {
+        text: "ソフトウェア開発の要件定義書を自動翻訳し、多言語のユーザーマニュアルを生成するドキュメント作成ツールである。",
+        isCorrect: false,
+        explanation: "誤りです。ドキュメント翻訳ツールの説明です。"
+      },
+      {
+        text: "データセンターの空調温度と消費電力を自動制御し、PUE（電力使用効率）を最適化するファシリティ管理システムである。",
+        isCorrect: false,
+        explanation: "誤りです。データセンターの設備管理（DCIM）の説明です。"
+      }
+    ],
+    source: "IPA システム監査技術者試験 午前Ⅱ 過去問ベース ／ SOC・インシデントレスポンス技術",
+    terms: [
+      { term: "SOAR", desc: "Security Orchestration, Automation and Responseの略で、インシデント対応ワークフローの自動化とセキュリティツール間の連携を実現する基盤です。" },
+      { term: "プレイブック（Playbook）", desc: "フィッシングメール受信やマルウェア検知などのインシデント種別ごとに、調査・封じ込め・復旧の標準手順を定義した対応手順書です。" }
+    ]
+  },
+  {
+    id: "AU-053",
+    category: "セキュリティ・クラウド監査",
+    examYear: "令和7年度秋期",
+    questionNo: "午前Ⅱ 問17（オリジナル頻出問題）",
+    question: "Infrastructure as Code（IaC）を用いてクラウドインフラを構築・運用する環境におけるシステム監査の着眼点として、最も適切なものはどれか。",
+    choices: [
+      {
+        text: "インフラ定義コード（TerraformやCloudFormation等）がバージョン管理システムで適切に管理され、プルリクエストによるコードレビュー・承認を経て自動デプロイされており、本番環境への直接の手動変更が制限されているかを確認する。",
+        isCorrect: true,
+        explanation: "正解です。IaC環境ではインフラ構成もソフトウェア開発と同様に、コード管理・変更承認・CI/CDパイプラインによる自動適用・手動変更の抑止（ドリフト検知）が統制の要となります。"
+      },
+      {
+        text: "IaCコード内には、デプロイ処理を高速化するためにデータベースの管理者パスワードやAPIシークレットキーを平文で直接ハードコーディングして保存すべきである。",
+        isCorrect: false,
+        explanation: "誤りです。認証情報（シークレット）をソースコード内に平文で記載するとリポジトリ経由で漏えいする重大なリスクがあるため、シークレット管理サービス（Secrets ManagerやVault等）を使用すべきです。"
+      },
+      {
+        text: "IaCを採用している場合、クラウドリソースのセキュリティ設定ミスは原理的に発生しないため、CSPMや静的コードスキャンは不要である。",
+        isCorrect: false,
+        explanation: "誤りです。IaCの定義自体に誤った公開設定などが書かれていればそのまま反映されるため、IaCテンプレートの静的セキュリティ検査やCSPMによる監視が有効です。"
+      },
+      {
+        text: "バージョン管理リポジトリへの書き込み権限は、開発・運用以外の全社員にも付与して誰でも自由にインフラ定義を書き換えられるようにする。",
+        isCorrect: false,
+        explanation: "誤りです。本番環境に影響を与えるリポジトリへのマージ・デプロイ権限は厳格に制限する必要があります。"
+      }
+    ],
+    source: "経済産業省「システム管理基準」 ／ クラウドネイティブ監査実務 ／ AU午前Ⅱ 重要頻出テーマ",
+    terms: [
+      { term: "IaC（Infrastructure as Code）", desc: "サーバ、ネットワーク、セキュリティグループなどのインフラ構成をコードで定義し、プロビジョニングや構成管理を自動化する手法です。" },
+      { term: "シークレット管理（Secrets Management）", desc: "APIキー、パスワード、証明書などの機密情報をソースコードから分離し、専用の暗号化保管庫から安全に動的取得する仕組みです。" }
+    ]
+  },
+  {
+    id: "AU-054",
+    category: "監査技法・サンプリング",
+    examYear: "令和4年度秋期",
+    questionNo: "午前Ⅱ 問4（要確認・過去問ベース）",
+    question: "システム監査人が実施する監査手続の種類のうち、「再実施（Reperformance）」に該当するものはどれか。",
+    choices: [
+      {
+        text: "監査対象部門が実施したアクセス権の定期棚卸しや例外レポートの照合手続について、監査人自身が同じデータや手順を用いて独立にやり直し、同様の結果が得られるかを検証する。",
+        isCorrect: true,
+        explanation: "正解です。「再実施」は、内部統制の一部として原本が実施された手続やコントロールを、監査人が独立して再度実行する監査手続です。"
+      },
+      {
+        text: "監査対象部門の担当者が日次バッチのエラー監視作業を行っている様子を、監査人が隣で見て確認する。",
+        isCorrect: false,
+        explanation: "誤りです。他の者が行っている手続やプロセスを見て確かめる手続は「観察（Observation）」です。"
+      },
+      {
+        text: "データセンターに実際に赴き、入退室管理装置やサーバラックの施錠状態などの物理的資産の存在を目視で確かめる。",
+        isCorrect: false,
+        explanation: "誤りです。記録や文書、有形資産を確かめる手続は「閲覧・実査（Inspection）」です。"
+      },
+      {
+        text: "外部のクラウド事業者に対し、自社データの保管場所やインシデント発生有無について書面で直接回答を求める。",
+        isCorrect: false,
+        explanation: "誤りです。第三者から直接回答を入手する手続は「確認（Confirmation）」です。"
+      }
+    ],
+    source: "監査基準委員会報告書500「監査証拠」 ／ IPA システム監査技術者試験 午前Ⅱ 過去問ベース",
+    terms: [
+      { term: "主な監査手続の類型", desc: "閲覧・実査（Inspection）、観察（Observation）、質問（Inquiry）、確認（Confirmation）、再計算（Recalculation）、再実施（Reperformance）、分析的手続（Analytical Procedures）があります。" },
+      { term: "再計算（Recalculation）との違い", desc: "再計算は文書や記録の計算の正確性を確かめること（数値検算）、再実施は統制手続そのものを監査人が独立して実行することを指します。" }
+    ]
+  },
+  {
+    id: "AU-055",
+    category: "法務・コンプライアンス",
+    examYear: "令和7年度秋期",
+    questionNo: "午前Ⅱ 問23（オリジナル頻出問題）",
+    question: "「特定デジタルプラットフォームの透明性及び公正性の向上に関する法律（デジタルプラットフォーム取引透明化法）」や独占禁止法・下請法などの観点から、大企業やプラットフォーム事業者がシステム・取引基盤を運用する際のコンプライアンス監査上の着眼点として、適切なものはどれか。",
+    choices: [
+      {
+        text: "取引条件や検索順位アルゴリズムの重要な変更を行う際の事前通知・理由開示のプロセス、および出品事業者等からの苦情・紛争処理体制が法令や社内規程に沿って適切に整備・運用されているかを確認する。",
+        isCorrect: true,
+        explanation: "正解です。取引透明化法では、取引条件の開示、変更時の事前通知、苦情・紛争処理体制の整備や運営状況の報告などが対象事業者に求められます。"
+      },
+      {
+        text: "プラットフォームの検索順位決定ロジックや手数料改定は、取引先への通知や説明を一切行わず即日で突然変更する運用が義務付けられている。",
+        isCorrect: false,
+        explanation: "誤りです。取引条件の変更等には事前通知や理由の説明など透明性確保の対応が求められます。"
+      },
+      {
+        text: "システム開発の委託先（下請事業者）に対しては、発注書面（3条書面等）を交付せず口頭のみで仕様変更を繰り返し指示しても法令上の問題は生じない。",
+        isCorrect: false,
+        explanation: "誤りです。下請法（取適法）上、発注内容や代金を記載した書面の交付義務があり、不当なやり直しや減額等は禁止されています。"
+      },
+      {
+        text: "コンプライアンス監査は法務部門のみが担当すべきであり、情報システムのログやアルゴリズム管理体制はシステム監査の対象外である。",
+        isCorrect: false,
+        explanation: "誤りです。システム上の制御やログ保全・変更管理が法令遵守を支えているため、システム監査の重要な対象領域となります。"
+      }
+    ],
+    source: "経済産業省「特定デジタルプラットフォームの透明性及び公正性の向上に関する法律」 ／ AU午前Ⅱ 重要頻出テーマ",
+    terms: [
+      { term: "デジタルプラットフォーム取引透明化法", desc: "大規模なオンラインモールやアプリストア等の運営事業者に対し、取引条件の開示や事前通知、自主的な手続・体制整備を義務付ける法律です。" },
+      { term: "アルゴリズムガバナンス", desc: "推薦・検索順位・与信・価格決定などに用いられるアルゴリズムの透明性、公平性、変更管理、説明可能性を統制する枠組みです。" }
+    ]
+  }
+  ,
+  {
+    id: "AU-056",
+    category: "システム監査基準・管理基準",
+    examYear: "令和6年度秋期",
+    questionNo: "午前Ⅱ 問3（要確認・過去問ベース）",
+    question: "「システム監査基準（令和5年改訂）」において、システム監査人が予備調査（事前調査）を実施する主な目的として、最も適切なものはどれか。",
+    choices: [
+      {
+        text: "監査対象となる業務や情報システムの概要、リスク環境、内部統制の整備状況などを把握し、監査の重点項目や具体的な監査手続・スケジュールを含む個別監査計画を適切に策定するためである。",
+        isCorrect: true,
+        explanation: "正解です。予備調査によって監査対象の全体像やリスクの所在を把握することで、実効性の高い個別監査計画の立案と監査資源の適正配分が可能になります。"
+      },
+      {
+        text: "予備調査の段階で監査対象部門のすべての取引データを全件精査し、この時点で監査報告書の最終結論を確定させるためである。",
+        isCorrect: false,
+        explanation: "誤りです。全件精査や最終結論の確定は本調査（実証手続・運用テスト）および評価段階で行うものであり、予備調査の目的ではありません。"
+      },
+      {
+        text: "監査対象部門の責任者に監査で検証する予定の具体的なサンプル番号を事前にすべて通知し、不備があるデータを事前に修正してもらうためである。",
+        isCorrect: false,
+        explanation: "誤りです。監査の独立性と証拠の信頼性を損なう行為であり、不適切です。"
+      },
+      {
+        text: "予備調査を実施すれば、本調査における実地検証や監査証拠の収集はすべて省略できるためである。",
+        isCorrect: false,
+        explanation: "誤りです。予備調査は本調査の計画を精緻化するための調査であり、本調査に代わるものではありません。"
+      }
+    ],
+    source: "経済産業省「システム監査基準（令和5年4月改訂）」基準3 ／ IPA システム監査技術者試験 午前Ⅱ 過去問ベース",
+    terms: [
+      { term: "予備調査（Preliminary Survey）", desc: "本調査に先立ち、監査対象の規程類、システム構成図、過去監査結果、ヒアリング等を通じてリスクや統制状況を把握する調査です。" },
+      { term: "個別監査計画", desc: "基本監査計画（年度計画）に基づき、個々の監査テーマごとに監査目的、範囲、重点項目、監査手続、日程、体制を定めた計画です。" }
+    ]
+  },
+  {
+    id: "AU-057",
+    category: "システム監査基準・管理基準",
+    examYear: "令和7年度秋期",
+    questionNo: "午前Ⅱ 問1（オリジナル頻出問題）",
+    question: "「システム監査基準（令和5年改訂）」において、システム監査人が監査業務の遂行に当たり遵守すべき「職業倫理」および「守秘義務」に関する記述として、適切なものはどれか。",
+    choices: [
+      {
+        text: "システム監査人は、監査の過程で知り得た監査対象組織の機密情報を正当な理由なく第三者に開示したり、自己または第三者の利益のために利用したりしてはならず、この守秘義務は監査業務の終了後も継続する。",
+        isCorrect: true,
+        explanation: "正解です。守秘義務は監査期間中だけでなく、監査業務終了後や離職後においても継続して遵守すべき重要な職業倫理です。"
+      },
+      {
+        text: "監査業務が終了して最終報告書を提出した後は、監査調書に含まれる顧客データやシステム脆弱性情報を外部のセミナー資料として自由に公開してよい。",
+        isCorrect: false,
+        explanation: "誤りです。監査業務終了後も守秘義務は存続するため、無断公開は厳禁です。"
+      },
+      {
+        text: "法令に基づく開示義務や裁判所の命令がある場合であっても、システム監査人はいかなる状況でも一切の情報を開示してはならない。",
+        isCorrect: false,
+        explanation: "誤りです。法令上の義務や正当な権限に基づく開示要求など、正当な理由がある場合は例外となります。"
+      },
+      {
+        text: "外部の専門家を監査チームに一時的に参加させる場合、専門家は社員ではないため守秘義務を課す必要はない。",
+        isCorrect: false,
+        explanation: "誤りです。外部専門家に対しても秘密保持契約（NDA）等により同等水準の守秘義務を課し、遵守させる必要があります。"
+      }
+    ],
+    source: "経済産業省「システム監査基準（令和5年4月改訂）」基準1・基準2 ／ AU午前Ⅱ 重要頻出テーマ",
+    terms: [
+      { term: "守秘義務（Confidentiality）", desc: "監査人が職務上知り得た情報を正当な理由なく漏えい・目的外利用しない義務であり、監査終了後も継続します。" },
+      { term: "誠実性（Integrity）", desc: "監査人が正直かつ公正に職務を遂行し、事実を歪曲したり隠蔽したりしない職業倫理上の基本原則です。" }
+    ]
+  },
+  {
+    id: "AU-058",
+    category: "内部統制・J-SOX",
+    examYear: "令和4年度秋期",
+    questionNo: "午前Ⅱ 問8（要確認・過去問ベース）",
+    question: "IT業務処理統制（ITAC）における「エディットバリデーションチェック（入力データ妥当性検証）」の例として、最も適切なものはどれか。",
+    choices: [
+      {
+        text: "受注画面で入力された顧客コードが顧客マスタに存在するか、数量が数値かつ正の値であるか、納期が受注日以降の日付であるかをシステムが自動検証し、不備があればエラーを表示して登録を拒否する。",
+        isCorrect: true,
+        explanation: "正解です。マスタ実在性チェック、ニューメリック（数値）チェック、範囲（レンジ）チェック、論理整合性チェックなどは典型的なIT業務処理統制です。"
+      },
+      {
+        text: "情報システム部門の運用担当者が、毎朝データセンターのサーバ室の温度計を目視で確認して点検表に記入する。",
+        isCorrect: false,
+        explanation: "誤りです。物理的環境管理に関する手作業の運用統制（IT全般統制の物理セキュリティ領域）です。"
+      },
+      {
+        text: "新規入社社員のアカウント発行申請書に、所属長と情報システム部長の2段階の承認印が押されているかを人手で確認する。",
+        isCorrect: false,
+        explanation: "誤りです。アクセス管理に関するIT全般統制（手作業統制）の例です。"
+      },
+      {
+        text: "プログラムの本番移行作業を、開発担当者ではなく独立した運用管理担当者がリリース手順書に従って実施する。",
+        isCorrect: false,
+        explanation: "誤りです。変更管理における職務分離（IT全般統制）の例です。"
+      }
+    ],
+    source: "金融庁「財務報告に係る内部統制の評価及び監査の実施基準」 ／ IPA システム監査技術者試験 午前Ⅱ 過去問ベース",
+    terms: [
+      { term: "エディットバリデーションチェック", desc: "入力データの形式、桁数、数値範囲、必須項目、マスタ存在性などをシステムが自動検証し、誤データの登録を防ぐ処理統制です。" },
+      { term: "バッチコントロールトータル", desc: "一括処理（バッチ処理）において、入力件数や合計金額などのコントロール合計値を処理前後で照合し、データの欠落や重複を検知する統制です。" }
+    ]
+  },
+  {
+    id: "AU-059",
+    category: "内部統制・J-SOX",
+    examYear: "令和7年度秋期",
+    questionNo: "午前Ⅱ 問7（オリジナル頻出問題）",
+    question: "IT全般統制（ITGC）の有効性が確認できている場合、同一ロジックで動作するIT業務処理統制（ITAC）の運用状況テストにおいて、監査人が採り得る効率的なテストアプローチ（いわゆる「ベンチマーキング」またはサンプル1件テストの考え方）として、適切なものはどれか。",
+    choices: [
+      {
+        text: "プログラムの変更管理やアクセス管理などのIT全般統制が有効に機能しており、対象期間中に当該プログラムロジックが変更されていないことが確認できれば、自動化されたIT業務処理統制のテストは少数のサンプル（極端には1件の検証やウォークスルー）で運用有効性を評価できる場合がある。",
+        isCorrect: true,
+        explanation: "正解です。ITシステムは同じプログラムが稼働している限り一貫して同じ処理を行うため、ITGC（変更管理・アクセス管理）が有効であれば、ITACの運用テストサンプルを大幅に削減できます。"
+      },
+      {
+        text: "IT全般統制が有効であっても、自動化されたプログラム計算は実行するたびに結果が変わるため、必ず全取引の50%以上を手計算で再検算しなければならない。",
+        isCorrect: false,
+        explanation: "誤りです。プログラムの一貫性（Programmed Control Consistency）を前提とできるため、ITGCが有効なら大量の反復テストは不要です。"
+      },
+      {
+        text: "IT全般統制に重大な不備があり、誰でも本番プログラムを無断で書き換えられる状態であっても、ITACのサンプル1件が正しければ年間を通じて有効とみなせる。",
+        isCorrect: false,
+        explanation: "誤りです。ITGCが不備の場合はプログラムの改ざん・無断変更リスクがあるため、ITACの1件テストだけでは年間を通じた有効性を担保できません。"
+      },
+      {
+        text: "前年度にITACの有効性を確認していれば、今年度に大規模なシステム更改やプログラム改修が行われていても、今年度の評価は一切不要である。",
+        isCorrect: false,
+        explanation: "誤りです。プログラムに重要な変更が加わった場合は、変更後のロジックについて改めて整備・運用の検証が必要です。"
+      }
+    ],
+    source: "金融庁「財務報告に係る内部統制の評価及び監査の実施基準」 ／ AU午前Ⅱ 重要頻出テーマ",
+    terms: [
+      { term: "ITGCとITACの連動評価", desc: "IT全般統制（特に変更管理とアクセス管理）の有効性を確認することで、自動化されたIT業務処理統制が継続的に同一ロジックで動作している信頼性を裏付けるアプローチです。" },
+      { term: "ウォークスルー（Walk-through）", desc: "取引の発生から承認、入力、処理、会計記録に至る一連の流れを1件の取引データに沿って追跡し、統制の設計・整備状況を確認する手続です。" }
+    ]
+  },
+  {
+    id: "AU-060",
+    category: "監査技法・CAAT",
+    examYear: "令和6年度秋期",
+    questionNo: "午前Ⅱ 問5（要確認・過去問ベース）",
+    question: "大量の業務ログやイベントログから業務プロセスの実際の実行順序や例外ルートを可視化し、承認スキップや規定外フローなどの内部統制逸脱を網羅的に発見する監査・分析技法はどれか。",
+    choices: [
+      {
+        text: "プロセスマイニング（Process Mining）",
+        isCorrect: true,
+        explanation: "正解です。プロセスマイニングは、ERPやワークフローシステム等のイベントログ（ケースID、アクティビティ名、タイムスタンプ）を解析し、実際の業務プロセスを可視化して標準フローとの乖離やボトルネック、統制違反（承認飛ばし等）を検出する技法です。"
+      },
+      {
+        text: "ペネトレーションテスト（Penetration Testing）",
+        isCorrect: false,
+        explanation: "誤りです。ネットワークやシステムに対して擬似的なサイバー攻撃を行い、侵入可能性や脆弱性を検証するセキュリティテストです。"
+      },
+      {
+        text: "ファジング（Fuzzing）",
+        isCorrect: false,
+        explanation: "誤りです。ソフトウェアに大量の不正・異常データ（ファズ）を入力してクラッシュや例外挙動を引き起こし、バグや脆弱性を発見するテスト手法です。"
+      },
+      {
+        text: "ストレステスト（負荷試験）",
+        isCorrect: false,
+        explanation: "誤りです。高負荷や限界を超えるアクセスを与えてシステムの耐久性や限界性能を検証するテストです。"
+      }
+    ],
+    source: "IPA システム監査技術者試験 午前Ⅱ 過去問ベース ／ データ分析・CAAT技法",
+    terms: [
+      { term: "プロセスマイニング（Process Mining）", desc: "ITシステムに記録されたイベントログを分析し、業務プロセスの実態モデルを再構築して、規定プロセスとの適合性（コンフォーマンスチェック）を検証する手法です。" },
+      { term: "継続的監査（Continuous Auditing）", desc: "自動化ツールやデータ分析を用いて、統制の有効性や異常取引を定期的・継続的にモニタリング・評価する監査手法です。" }
+    ]
+  },
+  {
+    id: "AU-061",
+    category: "監査技法・サンプリング",
+    examYear: "令和7年度秋期",
+    questionNo: "午前Ⅱ 問5（オリジナル頻出問題）",
+    question: "監査サンプリングにおいて、母集団の各項目を金額の大きさ（通貨単位）に比例した確率で抽出する手法であり、金額の大きい取引ほど抽出される確率が高くなるため、過大表示（架空計上など）の検証に適している統計的サンプリング手法はどれか。",
+    choices: [
+      {
+        text: "貨幣単位サンプリング（MUS：Monetary Unit Sampling）",
+        isCorrect: true,
+        explanation: "正解です。MUSは1円（1通貨単位）を抽出単位とみなすため、金額が大きい勘定残高や取引ほどサンプルとして選ばれる確率が高くなり、過大計上の発見に有効です。"
+      },
+      {
+        text: "属性サンプリング（Attribute Sampling）",
+        isCorrect: false,
+        explanation: "誤りです。属性サンプリングは、統制手続が「実施されたか／逸脱したか（Yes/No）」という発生率（逸脱率）を推定する手法で、主に運用評価手続に用いられます。"
+      },
+      {
+        text: "コンビニエンスサンプリング（便宜抽出法）",
+        isCorrect: false,
+        explanation: "誤りです。監査人が入手しやすいデータだけを手近に選ぶ非統計的手法であり、母集団の代表性が損なわれやすいため監査証拠としての信頼性が低くなります。"
+      },
+      {
+        text: "スノーボールサンプリング（雪だるま式抽出法）",
+        isCorrect: false,
+        explanation: "誤りです。調査対象者から次の対象者を紹介してもらう社会調査等の手法であり、財務・システム監査の標準サンプリングではありません。"
+      }
+    ],
+    source: "監査基準委員会報告書530「監査サンプリング」 ／ AU午前Ⅱ 重要頻出テーマ",
+    terms: [
+      { term: "貨幣単位サンプリング（MUS）", desc: "金額に比例した確率（PPS：Probability Proportional to Size）で抽出する変数サンプリングの一種で、高額取引の検証に強みを持ちます。" },
+      { term: "属性サンプリング（Attribute Sampling）", desc: "承認印の有無やログ記録の有無など、特定の統制属性の逸脱率を推定するために用いる統計的サンプリングです。" }
+    ]
+  },
+  {
+    id: "AU-062",
+    category: "セキュリティ・クラウド監査",
+    examYear: "令和5年度秋期",
+    questionNo: "午前Ⅱ 問11（要確認・過去問ベース）",
+    question: "コンテナ環境（DockerやKubernetes等）を利用するシステムのセキュリティ監査において、コンテナイメージのサプライチェーンリスクやランタイムリスクを低減する対策として、最も適切なものはどれか。",
+    choices: [
+      {
+        text: "信頼できる公式レジストリから取得した最小構成のベースイメージを使用し、CI/CDパイプラインでイメージの脆弱性スキャンと電子署名検証を行った上で、本番コンテナは特権モード（privileged）を無効化して読み取り専用ルートファイルシステム等で実行する。",
+        isCorrect: true,
+        explanation: "正解です。コンテナのセキュリティでは、イメージの脆弱性検査・署名検証、不要パッケージの削減、特権コンテナの禁止、最小権限での実行が重要です。"
+      },
+      {
+        text: "コンテナ内のアプリケーションがホストOSのカーネル機能へ自由にアクセスできるよう、すべての本番コンテナに特権モード（--privileged）とroot権限を付与する。",
+        isCorrect: false,
+        explanation: "誤りです。特権モードやroot実行はコンテナエスケープ（ホストOSへの侵害拡大）のリスクを高めるため原則禁止すべきです。"
+      },
+      {
+        text: "コンテナは短期間で破棄・再作成されるため、アプリケーションログやセキュリティイベントログをコンテナ内部のローカルファイルのみに保存し、外部へは転送しない。",
+        isCorrect: false,
+        explanation: "誤りです。コンテナが破棄されると内部の揮発性ストレージ上のログも消滅するため、外部の集中ログ基盤へリアルタイム転送・保全する必要があります。"
+      },
+      {
+        text: "一度ビルドしたコンテナイメージには脆弱性が新たに発見されることはないため、稼働開始後のイメージ再スキャンや再ビルドは不要である。",
+        isCorrect: false,
+        explanation: "誤りです。稼働後にベースイメージ内のライブラリに新たな脆弱性が公表されることがあるため、継続的な脆弱性スキャンとイメージ更新が必要です。"
+      }
+    ],
+    source: "NIST SP 800-190（アプリケーションコンテナセキュリティガイド） ／ IPA システム監査技術者試験 午前Ⅱ 過去問ベース",
+    terms: [
+      { term: "特権コンテナ（Privileged Container）", desc: "ホストOSのデバイスやカーネル機能に対してほぼ制限なくアクセスできるコンテナであり、侵害時の影響が大きいため本番環境では原則禁止されます。" },
+      { term: "コンテナレジストリの署名検証", desc: "デプロイ対象のコンテナイメージが改ざんされておらず、承認済みパイプラインでビルドされた正規品であることを暗号署名で検証する統制です。" }
+    ]
+  },
+  {
+    id: "AU-063",
+    category: "セキュリティ・アクセス制御",
+    examYear: "令和5年度秋期",
+    questionNo: "午前Ⅱ 問15（要確認・過去問ベース）",
+    question: "認可（Authorization）の標準プロトコルである「OAuth 2.0」の役割とセキュリティ上の留意点に関する記述として、適切なものはどれか。",
+    choices: [
+      {
+        text: "OAuth 2.0は、利用者がサードパーティ製アプリケーションに対してパスワードを直接渡すことなく、限定された権限範囲（スコープ）のアクセストークンを発行してリソースへのアクセス権を委譲するための認可フレームワークである。",
+        isCorrect: true,
+        explanation: "正解です。OAuth 2.0は「認証（本人確認）」ではなく「認可（権限委譲）」の仕組みであり、過剰なスコープ要求の制限やリダイレクトURIの厳格な検証が重要です。"
+      },
+      {
+        text: "OAuth 2.0は利用者のパスワードを外部の連携先アプリへ平文で直接送信し、連携先アプリ側でパスワードを永続保存するための仕様である。",
+        isCorrect: false,
+        explanation: "誤りです。連携先アプリにパスワードを渡さずにトークンでアクセス許可を与えるのがOAuth 2.0の目的です。"
+      },
+      {
+        text: "アクセストークンには有効期限（Expiration）を設定してはならず、一度発行されたトークンは永久に使用可能としなければならない。",
+        isCorrect: false,
+        explanation: "誤りです。トークン漏えい時の被害を限定するため、アクセストークンには短い有効期限を設定し、必要に応じてリフレッシュトークンや失効処理を組み合わせます。"
+      },
+      {
+        text: "認可コードフロー（Authorization Code Flow）において、リダイレクトURIの検証を省略してもオープンリダイレクトやトークン窃取のリスクは生じない。",
+        isCorrect: false,
+        explanation: "誤りです。リダイレクトURIの事前登録と完全一致検証を怠ると、攻撃者のサイトへ認可コードが送信される重大な脆弱性につながります。"
+      }
+    ],
+    source: "RFC 6749（OAuth 2.0） ／ IPA システム監査技術者試験 午前Ⅱ 過去問ベース",
+    terms: [
+      { term: "認証（Authentication）と認可（Authorization）", desc: "認証は「誰であるか」を確認すること、認可は「何をする権限があるか」を許可・制御することです。" },
+      { term: "スコープ（Scope）と最小権限", desc: "OAuth 2.0で連携アプリに許可する操作範囲（例：カレンダーの閲覧のみ等）を定義するパラメータであり、必要最小限に制限すべきです。" }
+    ]
+  },
+  {
+    id: "AU-064",
+    category: "セキュリティ・最新技術",
+    examYear: "令和4年度秋期",
+    questionNo: "午前Ⅱ 問14（要確認・過去問ベース）",
+    question: "「サイバーセキュリティ経営ガイドライン Ver 3.0（経済産業省・IPA）」において、経営者が認識すべき「3原則」およびCISO等へ指示すべき「重要10項目」の趣旨として、最も適切なものはどれか。",
+    choices: [
+      {
+        text: "サイバーセキュリティ対策は単なるIT部門の現場課題ではなく、企業価値や事業継続に直結する「経営課題」であり、経営者がリーダーシップを発揮して方針策定・資源確保・体制構築・サプライチェーン全体の対策推進を行うべきである。",
+        isCorrect: true,
+        explanation: "正解です。経営者のリーダーシップ、自社だけでなくビジネスパートナーや委託先を含めたサプライチェーン全体の対策、平時・緊急時の適切な情報開示とコミュニケーションが重視されています。"
+      },
+      {
+        text: "サイバー攻撃による被害は不可抗力であるため、経営者はセキュリティ投資や体制整備に関与せず、すべて現場のシステム運用担当者の裁量に任せるべきである。",
+        isCorrect: false,
+        explanation: "誤りです。経営者がリスクを認識し、予算・人材の確保や体制構築を主導することが求められています。"
+      },
+      {
+        text: "自社内のネットワークさえ防御できていれば、業務委託先やクラウド事業者、海外拠点のセキュリティ管理状況を確認する必要はない。",
+        isCorrect: false,
+        explanation: "誤りです。委託先やグループ会社・取引先を経由したサプライチェーン攻撃を防ぐため、関係者を含めた管理体制の構築が必要です。"
+      },
+      {
+        text: "サイバーインシデントが発生した際は、社会的信用を守るために被害の事実を外部や関係機関へ一切公表せず隠蔽することが推奨されている。",
+        isCorrect: false,
+        explanation: "誤りです。被害拡大防止やステークホルダーへの説明責任の観点から、平時からの情報開示体制の整備と緊急時の適切な公表・連携が求められます。"
+      }
+    ],
+    source: "経済産業省・IPA「サイバーセキュリティ経営ガイドライン Ver 3.0」 ／ IPA システム監査技術者試験 午前Ⅱ 過去問ベース",
+    terms: [
+      { term: "サイバーセキュリティ経営3原則", desc: "①経営者はサイバーセキュリティリスクを認識し、リーダーシップによって対策を進めること、②自社はもとよりビジネスパートナーや委託先を含めたサプライチェーン全体の対策が必要であること、③平時及び緊急時のいずれにおいても関係者との適切なコミュニケーションが必要であること、の3点です。" },
+      { term: "CSIRT（Computer Security Incident Response Team）", desc: "組織内のセキュリティインシデントの監視、検知、分析、初動対応、復旧支援および関係機関との連携を担う専門組織・体制です。" }
+    ]
+  },
+  {
+    id: "AU-065",
+    category: "セキュリティ・最新技術",
+    examYear: "令和6年度秋期",
+    questionNo: "午前Ⅱ 問15（要確認・過去問ベース）",
+    question: "公開鍵基盤（PKI）における「電子署名」の検証プロセスと、それによって保証されるセキュリティ特性の組合せとして、適切なものはどれか。",
+    choices: [
+      {
+        text: "送信者の秘密鍵で生成された署名を、送信者の公開鍵で検証することで、「送信者の本人性（真正性）」「データの非改ざん性（完全性）」「否認防止」を保証する。",
+        isCorrect: true,
+        explanation: "正解です。電子署名は「送信者の秘密鍵で署名し、受信者が送信者の公開鍵で検証する」仕組みであり、改ざん検知と送信元の証明・否認防止を実現します。"
+      },
+      {
+        text: "受信者の公開鍵でデータを暗号化し、送信者の秘密鍵で復号することで、通信内容の機密性のみを保証する。",
+        isCorrect: false,
+        explanation: "誤りです。公開鍵暗号によるデータ暗号化は「受信者の公開鍵で暗号化し、受信者の秘密鍵で復号する」仕組みであり、電子署名とは鍵の使い方が逆です。"
+      },
+      {
+        text: "電子署名が付与された文書であっても、ハッシュ値の照合は行われないため、途中で本文が書き換えられても検知できない。",
+        isCorrect: false,
+        explanation: "誤りです。文書のハッシュ値に対して署名を行うため、1ビットでも改ざんされるとハッシュ値が一致せず検証エラーとなります。"
+      },
+      {
+        text: "デジタル証明書（公開鍵証明書）の有効期限が切れていたり、認証局の失効リスト（CRL/OCSP）に登録されていたりしても、署名検証は常に有効とみなされる。",
+        isCorrect: false,
+        explanation: "誤りです。署名検証時には、証明書の有効期限、発行元認証局の信頼性、および失効状態（CRLやOCSP）を確認する必要があります。"
+      }
+    ],
+    source: "電子署名法 ／ JIS X 509 ／ IPA システム監査技術者試験 午前Ⅱ 過去問ベース",
+    terms: [
+      { term: "タイムスタンプ（時刻認証）", desc: "ある時刻にその電子データが存在していたこと（存在証明）と、その時刻以降に改ざんされていないこと（非改ざん証明）を第三者機関（TSA）が証明する技術です。" },
+      { term: "OCSP（Online Certificate Status Protocol）", desc: "デジタル証明書が失効していないかを認証局（CA）のレスポンダへリアルタイムに問い合わせて確認するプロトコルです。" }
+    ]
+  },
+  {
+    id: "AU-066",
+    category: "AIガバナンス・情報管理",
+    examYear: "令和5年度秋期",
+    questionNo: "午前Ⅱ 問10（要確認・過去問ベース）",
+    question: "組織全体のデータ資産の品質・セキュリティ・ライフサイクル・利用ルールを統制する「データガバナンス」および「データマネジメント（DMBOK等）」に関する記述として、最も適切なものはどれか。",
+    choices: [
+      {
+        text: "データオーナー（データ所有者）とデータスチュワード（データ管理責任者）の役割と責任を明確にし、マスタデータの定義標準化、データ品質の維持、アクセス権限統制および保持期間・廃棄ルールの遵守を組織横断で推進する。",
+        isCorrect: true,
+        explanation: "正解です。データを重要な経営資産として扱うため、役割分担（オーナーシップとスチュワードシップ）とデータライフサイクル全体の統制が不可欠です。"
+      },
+      {
+        text: "データ品質の維持やクレンジングはすべてシステム基盤のハードウェア性能に依存するため、業務部門やデータ管理者の関与は不要である。",
+        isCorrect: false,
+        explanation: "誤りです。データの意味定義や業務上の正確性・鮮度管理には業務部門（データオーナー・スチュワード）の関与が不可欠です。"
+      },
+      {
+        text: "一度収集した個人データや業務ログは、利用目的を達成した後も将来のために永久に無制限に保管し続けることがデータガバナンスの原則である。",
+        isCorrect: false,
+        explanation: "誤りです。個人情報保護法やセキュリティ原則（データ最小化）に基づき、保持期限を定めて不要になったデータは安全に消去・廃棄すべきです。"
+      },
+      {
+        text: "メタデータ管理とは、データベース内のすべてのレコードを削除してストレージ容量を空ける作業のことである。",
+        isCorrect: false,
+        explanation: "誤りです。メタデータとは「データについてのデータ（項目定義、データ型、発生源、更新履歴、機密区分など）」を指します。"
+      }
+    ],
+    source: "DAMA-DMBOK ／ 経済産業省「システム管理基準」 ／ IPA システム監査技術者試験 午前Ⅱ 過去問ベース",
+    terms: [
+      { term: "データスチュワード（Data Steward）", desc: "データオーナーの方針に基づき、日々のデータ品質管理、メタデータ整備、アクセス権運用、ルール遵守を実務面で推進する役割です。" },
+      { term: "データリネージ（Data Lineage：データの系譜）", desc: "データがどこで発生し、どのような変換・加工・連携を経てレポートやAIモデルに利用されているかの経路と履歴を追跡可能にする仕組みです。" }
+    ]
+  },
+  {
+    id: "AU-067",
+    category: "法務・コンプライアンス",
+    examYear: "令和6年度秋期",
+    questionNo: "午前Ⅱ 問22（要確認・過去問ベース）",
+    question: "著作権法における「職務著作（法人著作）」の成立要件に関する記述として、適切なものはどれか。",
+    choices: [
+      {
+        text: "法人等の発意に基づき、その法人等の業務に従事する者が職務上作成する著作物であって、原則としてその法人等が自己の著作の名義の下に公表するもの（プログラムの著作物の場合は公表要件は不要）であり、作成時の契約・勤務規則等に別段の定めがないときは、その法人等が著作者となる。",
+        isCorrect: true,
+        explanation: "正解です。特にシステム開発における「プログラムの著作物」は、外部へ公表しない社内システムであっても、他の要件を満たせば法人等が著作者となります。"
+      },
+      {
+        text: "外部のソフトウェア開発会社へシステム開発を業務委託（請負契約）した場合、契約書に著作権譲渡の条項がなくても、注文者の発意で作成した以上すべて注文者側の職務著作となる。",
+        isCorrect: false,
+        explanation: "誤りです。外部委託先の従業員は注文者の「業務に従事する者（雇用関係等）」ではないため、職務著作には該当せず、契約で譲渡を取り決めない限り原則として開発会社側に著作権が帰属します。"
+      },
+      {
+        text: "従業員が休日に自宅の私用PCで業務とは無関係に個人的に作成したソフトウェアであっても、会社員である以上すべて会社の職務著作となる。",
+        isCorrect: false,
+        explanation: "誤りです。法人の発意に基づき職務上作成されたものではないため、職務著作には該当しません。"
+      },
+      {
+        text: "プログラムの著作物が職務著作として認められるためには、必ずソースコードを一般向けに無償公開していなければならない。",
+        isCorrect: false,
+        explanation: "誤りです。プログラムの著作物については、公表名義の要件（法人名義で公表すること）は不要とされています（著作権法第15条第2項）。"
+      }
+    ],
+    source: "著作権法 第15条（職務上作成する著作物の著作者） ／ IPA システム監査技術者試験 午前Ⅱ 過去問ベース",
+    terms: [
+      { term: "職務著作（法人著作）", desc: "一定の要件のもとで、実際に創作した従業員ではなく使用者である法人等が原始的に著作者となる制度です。" },
+      { term: "システム開発委託契約における著作権帰属", desc: "請負・準委任契約で外部ベンダーが開発したソフトウェアの著作権は、特約がない限り受託者側に帰属するため、契約書での権利帰属・利用許諾の明確化が監査上の重要確認事項です。" }
+    ]
+  },
+  {
+    id: "AU-068",
+    category: "法務・コンプライアンス",
+    examYear: "令和7年度秋期",
+    questionNo: "午前Ⅱ 問22（オリジナル頻出問題）",
+    question: "ソフトウェア資産管理（SAM：Software Asset Management）の監査において、コンプライアンス違反や過剰コストを防ぐための重要な確認事項として、最も適切なものはどれか。",
+    choices: [
+      {
+        text: "導入・利用している商用ソフトウェアおよびOSSのライセンス形態（ユーザー数、CPUコア数、仮想化環境でのカウント基準、コピーレフト条項等）を把握し、実測のインストール・利用状況と保有ライセンス台帳を定期的に突合して過不足を管理しているかを確認する。",
+        isCorrect: true,
+        explanation: "正解です。仮想化環境やクラウド環境では物理CPU・仮想コア数・同時接続数などライセンス算定ルールが複雑なため、台帳と実態の定期突合（棚卸し）が重要です。"
+      },
+      {
+        text: "オープンソースソフトウェア（OSS）は無料で入手できるため、ライセンス条項（GPLやApache License等）の確認や著作権表示・改変履歴の保持は一切不要である。",
+        isCorrect: false,
+        explanation: "誤りです。OSSにもそれぞれライセンス条件があり、著作権表示の維持や、GPL等のコピーレフト型ライセンスにおけるソースコード開示義務などへの違反は法的リスクとなります。"
+      },
+      {
+        text: "退職した従業員のPCにインストールされていたサブスクリプションライセンスは、解約や回収を行わず放置しても自動課金は停止される。",
+        isCorrect: false,
+        explanation: "誤りです。未使用アカウントの放置は不要なライセンス費用の発生（コスト浪費）だけでなく、不正利用の温床にもなります。"
+      },
+      {
+        text: "ライセンス監査はソフトウェアベンダー側が実施するものであるため、自社内でソフトウェア資産台帳やインストールログを整備する必要はない。",
+        isCorrect: false,
+        explanation: "誤りです。ベンダー監査でライセンス不足が発覚すると追加購入や損害賠償などのリスクが生じるため、平時からの自己管理（JIS X 0164等に基づくSAM）が不可欠です。"
+      }
+    ],
+    source: "JIS X 0164（ソフトウェア資産管理） ／ 経済産業省「システム管理基準」 ／ AU午前Ⅱ 重要頻出テーマ",
+    terms: [
+      { term: "SAM（Software Asset Management：ソフトウェア資産管理）", desc: "組織が保有・利用するソフトウェアのライセンス、導入状況、契約情報を一元管理し、コンプライアンス遵守とコスト最適化を図る管理プロセスです。" },
+      { term: "コピーレフト（Copyleft）", desc: "GPLなどのOSSライセンスに見られる概念で、当該ソフトウェアを改変・再頒布する場合、派生物に対しても同じライセンス条件を適用しソースコードを開示することを求める規定です。" }
+    ]
+  },
+  {
+    id: "AU-069",
+    category: "システム運用・BCP/DR",
+    examYear: "令和7年度秋期",
+    questionNo: "午前Ⅱ 問18（オリジナル頻出問題）",
+    question: "災害復旧（DR：Disaster Recovery）サイトの運用方式のうち、本番サイトと同一構成のシステムを遠隔地に常時稼働させておき、データをリアルタイムに同期レプリケーションすることで、障害発生時のRTOおよびRPOをほぼゼロに近づけることができる方式はどれか。",
+    choices: [
+      {
+        text: "ホットスタンバイ（アクティブ・アクティブ／同期ミラーリング）方式",
+        isCorrect: true,
+        explanation: "正解です。ホットスタンバイは待機系システムを常時稼働・データ同期させておく方式で、復旧時間（RTO）とデータ損失（RPO）を最小化できます（ただし構築・運用コストは最も高くなります）。"
+      },
+      {
+        text: "コールドスタンバイ方式",
+        isCorrect: false,
+        explanation: "誤りです。コールドスタンバイは待機用の建屋や電源・最低限の機材のみを確保し、災害発生後にハードウェア設置・OS構築・バックアップリストアを行う方式で、コストは低いですがRTOが長くなります。"
+      },
+      {
+        text: "ウォームスタンバイ方式",
+        isCorrect: false,
+        explanation: "誤りです。ウォームスタンバイはハードウェアとOS・ミドルウェアは準備・起動しておくものの、データの同期は定期バッチ（数時間おき等）で行い、切替時にアプリ起動や差分反映を行う中間的な方式です。"
+      },
+      {
+        text: "オフラインテープ保管方式",
+        isCorrect: false,
+        explanation: "誤りです。磁気テープ等にバックアップして遠隔地保管する方式であり、システム自体の即時切替には対応できません。"
+      }
+    ],
+    source: "ISO 22301 ／ IPA システム監査技術者試験 午前Ⅱ 頻出テーマ",
+    terms: [
+      { term: "ホット / ウォーム / コールドスタンバイの比較", desc: "RTOの短さ・コストの高さは「ホット ＞ ウォーム ＞ コールド」の順になります。BIAで定めたRTO/RPO要件に見合う方式が選択されているかが監査のポイントです。" },
+      { term: "DR訓練（フェイルオーバー訓練）", desc: "実際に本番系からDRサイトへ切り替えて業務処理が正常に動作するか、また元の環境へ切り戻し（フェイルバック）ができるかを検証する訓練です。" }
+    ]
+  },
+  {
+    id: "AU-070",
+    category: "システム運用・BCP/DR",
+    examYear: "令和4年度秋期",
+    questionNo: "午前Ⅱ 問19（要確認・過去問ベース）",
+    question: "システム運用のログ管理（監査証跡の保全）に関するシステム監査の着眼点として、最も適切なものはどれか。",
+    choices: [
+      {
+        text: "アクセスログや特権操作ログが漏れなく取得され、NTP等により時刻同期された正確なタイムスタンプが付与された上で、システム管理者であっても改ざん・削除できないようアクセス制限や追記専用ストレージ（WORM等）で所定の保存期間中保全されているかを確認する。",
+        isCorrect: true,
+        explanation: "正解です。ログの網羅性、時刻の正確性（NTP同期）、および完全性（改ざん・削除防止）の3点がログ監査の核心です。"
+      },
+      {
+        text: "ストレージ容量を節約するため、特権IDによるデータベース更新ログやログイン失敗ログは記録対象から除外する。",
+        isCorrect: false,
+        explanation: "誤りです。特権操作や認証失敗は不正アクセス・内部不正の検知に直結する最重要ログであり、必ず記録・監視すべきです。"
+      },
+      {
+        text: "各サーバのシステム時刻は運用担当者が毎月手動で調整すれば十分であり、NTPサーバによる自動時刻同期は不要である。",
+        isCorrect: false,
+        explanation: "誤りです。複数機器のログを横断的に相関分析・追跡するため、NTP（Network Time Protocol）による正確な時刻同期が不可欠です。"
+      },
+      {
+        text: "ログの保存期間は、法令上の保存義務やインシデント調査に必要な期間にかかわらず、一律で24時間後に自動削除する設定とする。",
+        isCorrect: false,
+        explanation: "誤りです。サイバー攻撃の潜伏期間は数週間〜数か月に及ぶこともあるため、法令要件やリスク評価に基づく適切な保存期間が必要です。"
+      }
+    ],
+    source: "経済産業省「システム管理基準」 ／ IPA システム監査技術者試験 午前Ⅱ 過去問ベース",
+    terms: [
+      { term: "NTP（Network Time Protocol）", desc: "ネットワーク上のコンピュータの時刻を標準時に同期させるプロトコルで、複数システムのログの時系列整合性を保つために必須です。" },
+      { term: "SIEM（Security Information and Event Management）", desc: "ファイアウォール、サーバ、認証基盤、EDRなど多様な機器のログを一元収集・正規化・相関分析し、脅威の検知や監査証跡の保全を行う仕組みです。" }
+    ]
+  },
+  {
+    id: "AU-071",
+    category: "ITサービスマネジメント",
+    examYear: "令和5年度秋期",
+    questionNo: "午前Ⅱ 問17（要確認・過去問ベース）",
+    question: "ITサービスマネジメントにおける「構成管理データベース（CMDB）」と「構成アイテム（CI）」に関する記述として、適切なものはどれか。",
+    choices: [
+      {
+        text: "CMDBは、ハードウェア、ソフトウェア、ネットワーク機器、ドキュメント、サービスなどの構成アイテム（CI）の属性情報と、CI同士の依存関係（影響関係）を一元的に記録・維持するデータベースであり、変更管理やインシデント影響分析の基盤となる。",
+        isCorrect: true,
+        explanation: "正解です。CMDBに正確な構成情報と依存関係が維持されていることで、あるサーバを変更・停止した際にどの業務サービスに影響が出るかを迅速に特定できます。"
+      },
+      {
+        text: "CMDBには一度登録した構成情報を変更してはならず、機器の増設やバージョンアップが行われても初期構築時の情報のまま固定しておく。",
+        isCorrect: false,
+        explanation: "誤りです。変更管理プロセスと連動して、変更完了後にCMDBのCI情報を最新状態へ更新・維持することが重要です。"
+      },
+      {
+        text: "構成アイテム（CI）の対象は物理サーバのハードウェア部品のみであり、ソフトウェアライセンスやクラウド設定、SLA文書は対象外である。",
+        isCorrect: false,
+        explanation: "誤りです。ITサービスを構成する有形・無形の要素（ソフトウェア、クラウド、ネットワーク、重要文書等）が管理対象となります。"
+      },
+      {
+        text: "CMDBの正確性を検証する構成監査は不要であり、実環境とCMDBの内容が食い違っていても運用上の支障は生じない。",
+        isCorrect: false,
+        explanation: "誤りです。実環境とCMDBが乖離すると、変更時の影響見落としや脆弱性対象資産の特定漏れにつながるため、定期的な構成検証（棚卸し）が必要です。"
+      }
+    ],
+    source: "ITIL 4 ／ JIS Q 20000-1 ／ IPA システム監査技術者試験 午前Ⅱ 過去問ベース",
+    terms: [
+      { term: "CMDB（Configuration Management Database：構成管理データベース）", desc: "ITサービス提供に必要な構成アイテム（CI）の属性や相互の依存関係を記録・管理するデータベースです。" },
+      { term: "CI（Configuration Item：構成アイテム）", desc: "ITサービスを提供するために管理する必要があるあらゆるコンポーネント（サーバ、ソフトウェア、ネットワーク、クラウド資産、文書等）のことです。" }
+    ]
+  },
+  {
+    id: "AU-072",
+    category: "ITサービスマネジメント",
+    examYear: "令和7年度秋期",
+    questionNo: "午前Ⅱ 問19（オリジナル頻出問題）",
+    question: "システムの可用性（Availability）と信頼性（Reliability）を評価する指標に関する記述として、適切なものはどれか。",
+    choices: [
+      {
+        text: "稼働率（可用性）は「MTBF ÷（MTBF ＋ MTTR）」で算出され、平均故障間隔（MTBF）を長くするか、平均修復時間（MTTR）を短くすることで向上する。",
+        isCorrect: true,
+        explanation: "正解です。稼働率 = MTBF / (MTBF + MTTR) です。信頼性向上（MTBF延長）と保守性・復旧速度向上（MTTR短縮）の双方から可用性を高めます。"
+      },
+      {
+        text: "稼働率は「MTTR ÷（MTBF ＋ MTTR）」で算出されるため、平均修復時間（MTTR）が長いほどシステムの稼働率は高くなる。",
+        isCorrect: false,
+        explanation: "誤りです。分子が逆であり、MTTRが長いほど停止時間が長くなるため稼働率は低下します。"
+      },
+      {
+        text: "2台の装置を並列接続（冗長構成）した場合、システム全体の稼働率は1台あたりの稼働率よりも必ず低くなる。",
+        isCorrect: false,
+        explanation: "誤りです。どちらか1台が動けばよい並列冗長構成では、双方同時に故障する確率は各故障率の積となるため、全体の稼働率は単体より向上します（ただし単一障害点：SPOFがないことが前提）。"
+      },
+      {
+        text: "SPOF（Single Point of Failure：単一障害点）とは、その箇所が故障してもシステム全体の稼働には全く影響を与えない冗長化された部品のことである。",
+        isCorrect: false,
+        explanation: "誤りです。SPOFとは、その1箇所が故障するとシステム全体が停止してしまう唯一の弱点（非冗長箇所）を指します。"
+      }
+    ],
+    source: "IPA システム監査技術者試験 午前Ⅱ 頻出テーマ ／ システム信頼性工学",
+    terms: [
+      { term: "MTBF と MTTR", desc: "MTBF（Mean Time Between Failures：平均故障間隔）は修理完了から次の故障までの平均稼働時間、MTTR（Mean Time To Repair：平均修復時間）は故障発生から復旧までの平均時間です。" },
+      { term: "SPOF（Single Point of Failure：単一障害点）", desc: "冗長化されておらず、そこが停止するとシステム全体の停止に直結する箇所です。可用性監査ではSPOFの排除状況を確認します。" }
+    ]
+  },
+  {
+    id: "AU-073",
+    category: "システム開発・プロジェクト管理",
+    examYear: "令和7年度秋期",
+    questionNo: "午前Ⅱ 問20（オリジナル頻出問題）",
+    question: "アジャイル開発（スクラム等）を採用するプロジェクトに対するシステム監査の着眼点として、最も適切なものはどれか。",
+    choices: [
+      {
+        text: "ドキュメントの形式的な量だけを求めるのではなく、プロダクトバックログの優先順位付けと承認プロセス、完成の定義（DoD）に基づく品質・セキュリティ基準の充足、CI/CDパイプラインでの自動テスト・コードレビューおよびデプロイ承認の統制が機能しているかを確認する。",
+        isCorrect: true,
+        explanation: "正解です。アジャイル開発では、スプリントごとの「完成の定義（DoD）」や自動化されたテスト・デプロイ統制、バックログ管理の透明性がガバナンスと監査の重要ポイントになります。"
+      },
+      {
+        text: "アジャイル開発では「動くソフトウェア」を重視するため、セキュリティ要件の検討、アクセス制御の設計、およびテスト結果の証跡保全は一切不要である。",
+        isCorrect: false,
+        explanation: "誤りです。アジャイルであってもセキュリティや法令遵守、監査証跡の確保は不可欠であり、DoDやパイプラインに組み込んで継続的に担保します。"
+      },
+      {
+        text: "ウォーターフォール開発と全く同じ重厚な事前承認書式をすべてのイテレーションに強制し、仕様変更を一切認めない運用にすべきである。",
+        isCorrect: false,
+        explanation: "誤りです。変化への適応というアジャイルの特性を損なうため、リスクに応じた軽量かつ実効性のある統制（自動化等）を評価します。"
+      },
+      {
+        text: "プロダクトオーナー（PO）を任命せず、開発メンバー全員が各自の判断で顧客からの要望を直接本番環境に反映する体制が推奨される。",
+        isCorrect: false,
+        explanation: "誤りです。価値の最大化と優先順位決定の責任を持つプロダクトオーナーの明確化と、承認・リリース統制が必要です。"
+      }
+    ],
+    source: "経済産業省「システム管理基準」 ／ IIA「アジャイル監査ガイド」 ／ AU午前Ⅱ 重要頻出テーマ",
+    terms: [
+      { term: "完成の定義（DoD：Definition of Done）", desc: "インクリメント（成果物）がリリース可能な品質基準を満たしていると判断するためにチーム全体で合意したチェック基準（テスト完了、コードレビュー、セキュリティ検査等）です。" },
+      { term: "プロダクトオーナー（Product Owner）", desc: "プロダクトの価値を最大化する責任を持ち、プロダクトバックログの項目作成・優先順位付け・受入判断を行う役割です。" }
+    ]
+  },
+  {
+    id: "AU-074",
+    category: "システム開発・プロジェクト管理",
+    examYear: "令和4年度秋期",
+    questionNo: "午前Ⅱ 問20（要確認・過去問ベース）",
+    question: "大規模な基幹システム刷新などにおける「システム移行（カットオーバー）」のリスクを低減するための監査上の確認事項として、最も適切なものはどれか。",
+    choices: [
+      {
+        text: "旧システムから新システムへのデータ移行における件数・金額の完全性・正確性検証（移行前後データの突合）、本番移行リハーサルの実施結果、移行判定基準（Go/No-Go基準）に基づく正式承認、および障害発生時の切り戻し基準と手順が整備・検証されているかを確認する。",
+        isCorrect: true,
+        explanation: "正解です。システム移行では「データ欠損・不整合の防止（移行データ検証）」と「万一の失敗時に業務を止めない備え（切り戻し基準・手順）」が最重要です。"
+      },
+      {
+        text: "データ移行の検証時間を短縮するため、旧システムから新システムへ移行した後のレコード件数や残高合計の照合は行わずに本番業務を開始する。",
+        isCorrect: false,
+        explanation: "誤りです。移行データの件数・合計金額・重要マスタの突合検証を行わないと、データ欠損や重複による重大な業務・会計トラブルを招きます。"
+      },
+      {
+        text: "本番切替のリハーサルは本番同様の大量データではなく、10件程度の極小サンプルのみで実施すれば本番所要時間を正確に見積もれる。",
+        isCorrect: false,
+        explanation: "誤りです。本番同等規模のデータ量でリハーサルを行わなければ、移行処理が停止時間枠（メンテナンスウィンドウ）内に収まるか検証できません。"
+      },
+      {
+        text: "不退転の決意で臨むため、新システムに重大な障害が発生した場合でも旧システムへ戻す切り戻し計画はあえて策定しない。",
+        isCorrect: false,
+        explanation: "誤りです。切り戻し判断基準（デッドライン時刻等）と切り戻し手順の策定・検証は移行リスク管理の基本です。"
+      }
+    ],
+    source: "経済産業省「システム管理基準」 ／ IPA システム監査技術者試験 午前Ⅱ 過去問ベース",
+    terms: [
+      { term: "切り戻し基準（フォールバック基準）", desc: "移行作業中に想定外のトラブルや遅延が発生した際、新システムへの切替を断念して旧システムへ復旧させる判断基準（判定時刻や障害レベル）です。" },
+      { term: "並行稼働（パラレルラン）", desc: "一定期間、旧システムと新システムの両方を並行して稼働させ、双方の処理結果を比較検証してから旧システムを停止する移行方式です。" }
+    ]
+  },
+  {
+    id: "AU-075",
+    category: "AIガバナンス・情報管理",
+    examYear: "令和7年度秋期",
+    questionNo: "午前Ⅱ 問25（オリジナル頻出問題）",
+    question: "ISO/IEC 42001（AIマネジメントシステム：AIMS）や「AI事業者ガイドライン（経済産業省・総務省）」の観点から、組織がAIシステムを安全かつ責任ある形で開発・提供・利用するためのガバナンス体制として、最も適切なものはどれか。",
+    choices: [
+      {
+        text: "AIのライフサイクル全体（企画・データ収集・学習・検証・運用・廃止）を通じて、人間中心・安全性・公平性・プライバシー保護・セキュリティ・透明性・説明責任の原則に基づきリスク評価と影響評価（AI影響評価）を行い、継続的なモニタリングと改善を実施する。",
+        isCorrect: true,
+        explanation: "正解です。AIシステムは運用開始後のデータ変化（データドリフト）によっても精度や公平性が変化するため、ライフサイクル全体を通じたリスク管理と継続的監視が求められます。"
+      },
+      {
+        text: "AIモデルの精度は一度学習させれば永久に劣化しないため、本番稼働後の出力精度やバイアスの継続的モニタリングは不要である。",
+        isCorrect: false,
+        explanation: "誤りです。実環境のデータ分布の変化（データドリフト・コンセプトドリフト）により精度低下やバイアスが発生し得るため、継続的監視が必要です。"
+      },
+      {
+        text: "AIの判断によって利用者に不利益が生じた場合でも、すべてAIアルゴリズムの自動処理によるものとして組織側の説明責任や救済窓口は免除される。",
+        isCorrect: false,
+        explanation: "誤りです。AIを利用・提供する組織には適切な説明責任（アカウンタビリティ）や人間による関与・救済の仕組みが求められます。"
+      },
+      {
+        text: "学習データの収集に当たっては、著作権や個人情報保護法、利用規約の制限を確認せず、インターネット上の公開データを無条件にすべて収集して商用モデルに組み込んでよい。",
+        isCorrect: false,
+        explanation: "誤りです。知的財産権、個人情報保護、契約・利用規約などの法令・倫理面の遵守確認が不可欠です。"
+      }
+    ],
+    source: "ISO/IEC 42001（AIマネジメントシステム） ／ 経済産業省・総務省「AI事業者ガイドライン」 ／ AU午前Ⅱ 重要頻出テーマ",
+    terms: [
+      { term: "ISO/IEC 42001（AIMS）", desc: "組織がAIシステムを責任ある形で開発・提供・利用するためのAIマネジメントシステムの要求事項を定めた国際規格です。" },
+      { term: "データドリフト（Data Drift）", desc: "AIモデルの学習時に使用したデータと、本番運用時に入力される実データの統計的分布が時間の経過とともに乖離し、予測精度が低下する現象です。" }
+    ]
+  }
+  //問題を追記する場所
+];
+
+// ==========================================
+// アプリ状態管理 & LocalStorage
+// ==========================================
+const STORAGE_KEY = "au_am2_study_data_v2";
+const SYMBOLS = ["ア", "イ", "ウ", "エ"];
+
+let appState = {
+  history: {},   // { [questionId]: { attempts: number, correct: number, lastCorrect: boolean } }
+  reviews: {},   // { [questionId]: boolean }
+  memos: {},     // { [questionId]: string }
+  darkMode: false
+};
+
+let currentSession = {
+  mode: "practice", // "practice" | "exam" | "review"
+  questions: [],
+  currentIndex: 0,
+  shuffledChoices: [],
+  answered: false,
+  selectedIdx: null,
+  results: [], // { question, isCorrect, selectedText, correctText }
+  timerInterval: null,
+  remainingSeconds: 0
+};
+
+// 初期化
+function initApp() {
+  loadState();
+  if (appState.darkMode) {
+    document.body.classList.add("dark-mode");
+  }
+  populateFilterOptions();
+  updateDashboard();
+  renderDatabase();
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      appState = { ...appState, ...parsed };
+    }
+  } catch (e) {
+    console.error("Failed to load state:", e);
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+  } catch (e) {
+    console.error("Failed to save state:", e);
+  }
+}
+
+function toggleDarkMode() {
+  appState.darkMode = !appState.darkMode;
+  document.body.classList.toggle("dark-mode", appState.darkMode);
+  saveState();
+}
+
+// フィルタ選択肢の生成
+function populateFilterOptions() {
+  const categories = [...new Set(QUESTIONS.map(q => q.category))];
+  const years = [...new Set(QUESTIONS.map(q => q.examYear))];
+
+  const catSelects = [document.getElementById("filter-category"), document.getElementById("db-filter-category")];
+  const yearSelects = [document.getElementById("filter-year"), document.getElementById("db-filter-year")];
+
+  catSelects.forEach(sel => {
+    categories.forEach(cat => {
+      const opt = document.createElement("option");
+      opt.value = cat;
+      opt.textContent = cat;
+      sel.appendChild(opt);
+    });
+  });
+
+  yearSelects.forEach(sel => {
+    years.forEach(yr => {
+      const opt = document.createElement("option");
+      opt.value = yr;
+      opt.textContent = yr;
+      sel.appendChild(opt);
+    });
+  });
+}
+
+// 画面切替
+function switchView(viewName) {
+  stopTimer();
+  document.querySelectorAll(".view-section").forEach(sec => sec.classList.remove("active"));
+  document.getElementById(`view-${viewName}`).classList.add("active");
+
+  document.getElementById("nav-dashboard").classList.toggle("active-tab", viewName === "dashboard");
+  document.getElementById("nav-database").classList.toggle("active-tab", viewName === "database");
+
+  if (viewName === "dashboard") updateDashboard();
+  if (viewName === "database") renderDatabase();
+}
+
+// ダッシュボード更新
+function updateDashboard() {
+  const totalQ = QUESTIONS.length;
+  let answeredCount = 0;
+  let totalAttempts = 0;
+  let totalCorrect = 0;
+  let reviewCount = 0;
+
+  QUESTIONS.forEach(q => {
+    const h = appState.history[q.id];
+    if (h && h.attempts > 0) {
+      answeredCount++;
+      totalAttempts += h.attempts;
+      totalCorrect += h.correct;
+    }
+    if (appState.reviews[q.id] || (h && h.attempts > 0 && !h.lastCorrect)) {
+      reviewCount++;
+    }
+  });
+
+  const accuracy = totalAttempts > 0 ? Math.round((totalCorrect / totalAttempts) * 100) : 0;
+
+  document.getElementById("stat-total-q").textContent = `${totalQ}問`;
+  document.getElementById("stat-answered").textContent = `${answeredCount} / ${totalQ}`;
+  document.getElementById("stat-accuracy").textContent = `${accuracy}%`;
+  document.getElementById("stat-review-count").textContent = `${reviewCount}問`;
+
+  // 分野別進捗バー
+  const categories = [...new Set(QUESTIONS.map(q => q.category))];
+  const container = document.getElementById("category-progress-container");
+  container.innerHTML = "<h3>分野別 達成状況</h3>";
+
+  categories.forEach(cat => {
+    const catQs = QUESTIONS.filter(q => q.category === cat);
+    const cleared = catQs.filter(q => appState.history[q.id]?.lastCorrect).length;
+    const pct = Math.round((cleared / catQs.length) * 100);
+
+    const row = document.createElement("div");
+    row.style.marginBottom = "10px";
+    row.innerHTML = `
+      <div style="display:flex; justify-content:space-between; font-size:0.86rem;">
+        <span>${escapeHtml(cat)}</span>
+        <span>${cleared} / ${catQs.length}問 正答 (${pct}%)</span>
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" style="width:${pct}%"></div>
+      </div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+// 配列のランダムシャッフル（Fisher-Yates）
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+// 演習開始
+function startQuiz(mode) {
+  const catFilter = document.getElementById("filter-category").value;
+  const yearFilter = document.getElementById("filter-year").value;
+
+  let pool = QUESTIONS.filter(q => {
+    const matchCat = (catFilter === "ALL" || q.category === catFilter);
+    const matchYear = (yearFilter === "ALL" || q.examYear === yearFilter);
+    return matchCat && matchYear;
+  });
+
+  if (mode === "review") {
+    pool = pool.filter(q => {
+      const h = appState.history[q.id];
+      return appState.reviews[q.id] || (h && h.attempts > 0 && !h.lastCorrect);
+    });
+    if (pool.length === 0) {
+      alert("該当条件に「要復習」または「直近で間違えた問題」はありません。");
+      return;
+    }
+  } else {
+    if (pool.length === 0) {
+      alert("選択した条件に一致する問題がありません。フィルタを変更してください。");
+      return;
+    }
+  }
+
+  currentSession = {
+    mode: mode,
+    questions: shuffleArray(pool),
+    currentIndex: 0,
+    shuffledChoices: [],
+    answered: false,
+    selectedIdx: null,
+    results: [],
+    timerInterval: null,
+    remainingSeconds: Math.ceil(pool.length * 96) // 本番基準：25問40分 = 1問96秒
+  };
+
+  document.querySelectorAll(".view-section").forEach(sec => sec.classList.remove("active"));
+  document.getElementById("view-quiz").classList.add("active");
+
+  const timerEl = document.getElementById("quiz-timer");
+  if (mode === "exam") {
+    timerEl.style.display = "inline-block";
+    startTimer();
+  } else {
+    timerEl.style.display = "none";
+  }
+
+  renderCurrentQuestion();
+}
+
+function startTimer() {
+  updateTimerDisplay();
+  currentSession.timerInterval = setInterval(() => {
+    currentSession.remainingSeconds--;
+    updateTimerDisplay();
+    if (currentSession.remainingSeconds <= 0) {
+      stopTimer();
+      alert("制限時間が終了しました。結果画面へ移動します。");
+      finishSession();
+    }
+  }, 1000);
+}
+
+function stopTimer() {
+  if (currentSession.timerInterval) {
+    clearInterval(currentSession.timerInterval);
+    currentSession.timerInterval = null;
+  }
+}
+
+function updateTimerDisplay() {
+  const m = Math.floor(currentSession.remainingSeconds / 60);
+  const s = currentSession.remainingSeconds % 60;
+  document.getElementById("quiz-timer").textContent =
+    `残り ${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
+
+// 現在の問題を描画
+function renderCurrentQuestion() {
+  const q = currentSession.questions[currentSession.currentIndex];
+  currentSession.answered = false;
+  currentSession.selectedIdx = null;
+  // 選択肢をランダムシャッフル（正解記号が固定化しないようにする）
+  currentSession.shuffledChoices = shuffleArray(q.choices);
+
+  document.getElementById("quiz-category").textContent = q.category;
+  document.getElementById("quiz-progress-text").textContent =
+    `問題 ${currentSession.currentIndex + 1} / ${currentSession.questions.length}`;
+  document.getElementById("quiz-question-text").textContent = q.question;
+
+  // 問題文直下の掲載年度・問題番号表記を更新
+  document.getElementById("quiz-exam-year").textContent = `掲載年度：${q.examYear}`;
+  document.getElementById("quiz-question-no").textContent = `問題番号：${q.questionNo}`;
+
+  // 選択肢ボタン描画
+  const optionsList = document.getElementById("quiz-options-list");
+  optionsList.innerHTML = "";
+
+  currentSession.shuffledChoices.forEach((choice, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "option-btn";
+    btn.onclick = () => selectAnswer(idx);
+    btn.innerHTML = `
+      <span class="option-symbol">${SYMBOLS[idx]}</span>
+      <span>${escapeHtml(choice.text)}</span>
+    `;
+    optionsList.appendChild(btn);
+  });
+
+  // 解説エリアを隠す
+  const expBox = document.getElementById("quiz-explanation-box");
+  expBox.classList.remove("visible");
+  document.getElementById("quiz-next-btn").style.display = "none";
+
+  // 要復習チェック・メモの復元
+  document.getElementById("quiz-review-checkbox").checked = !!appState.reviews[q.id];
+  document.getElementById("quiz-memo-input").value = appState.memos[q.id] || "";
+}
+
+// 回答選択時の処理
+function selectAnswer(idx) {
+  if (currentSession.answered) return;
+  currentSession.answered = true;
+  currentSession.selectedIdx = idx;
+
+  const q = currentSession.questions[currentSession.currentIndex];
+  const chosen = currentSession.shuffledChoices[idx];
+  const isCorrect = !!chosen.isCorrect;
+
+  // 履歴保存
+  if (!appState.history[q.id]) {
+    appState.history[q.id] = { attempts: 0, correct: 0, lastCorrect: false };
+  }
+  appState.history[q.id].attempts++;
+  if (isCorrect) appState.history[q.id].correct++;
+  appState.history[q.id].lastCorrect = isCorrect;
+  saveState();
+
+  // セッション結果記録
+  const correctChoice = currentSession.shuffledChoices.find(c => c.isCorrect);
+  currentSession.results.push({
+    question: q,
+    isCorrect: isCorrect,
+    selectedText: chosen.text,
+    correctText: correctChoice ? correctChoice.text : ""
+  });
+
+  // ボタンの色付け
+  const buttons = document.querySelectorAll("#quiz-options-list .option-btn");
+  buttons.forEach((btn, i) => {
+    btn.disabled = true;
+    const c = currentSession.shuffledChoices[i];
+    if (c.isCorrect) {
+      btn.classList.add("correct");
+    } else if (i === idx && !isCorrect) {
+      btn.classList.add("incorrect");
+    }
+  });
+
+  // 結果バナー表示
+  const correctIdx = currentSession.shuffledChoices.findIndex(c => c.isCorrect);
+  const banner = document.getElementById("quiz-result-banner");
+  if (isCorrect) {
+    banner.className = "result-banner is-correct";
+    banner.textContent = `⭕ 正解！（正解記号：${SYMBOLS[correctIdx]}）`;
+  } else {
+    banner.className = "result-banner is-wrong";
+    banner.textContent = `❌ 不正解（あなたの回答：${SYMBOLS[idx]} ／ 正解記号：${SYMBOLS[correctIdx]}）`;
+  }
+
+  // シャッフル後の記号と完全連動した選択肢別解説
+  const choiceExpContainer = document.getElementById("quiz-choice-explanations");
+  choiceExpContainer.innerHTML = "";
+  currentSession.shuffledChoices.forEach((c, i) => {
+    const div = document.createElement("div");
+    div.className = "choice-exp-item";
+    div.innerHTML = `<strong>【${SYMBOLS[i]}】${c.isCorrect ? "（正解）" : ""}</strong> ${escapeHtml(c.explanation)}`;
+    choiceExpContainer.appendChild(div);
+  });
+
+  // 出典・根拠基準
+  document.getElementById("quiz-source-text").textContent = q.source;
+
+  // 重要用語の補足解説
+  const termsContainer = document.getElementById("quiz-terms-list");
+  termsContainer.innerHTML = "";
+  (q.terms || []).forEach(t => {
+    const item = document.createElement("div");
+    item.className = "term-item";
+    item.innerHTML = `<strong>・${escapeHtml(t.term)}：</strong>${escapeHtml(t.desc)}`;
+    termsContainer.appendChild(item);
+  });
+
+  document.getElementById("quiz-explanation-box").classList.add("visible");
+
+  const nextBtn = document.getElementById("quiz-next-btn");
+  nextBtn.style.display = "inline-block";
+  nextBtn.textContent = (currentSession.currentIndex + 1 < currentSession.questions.length)
+    ? "次の問題へ ➔"
+    : "結果レポートを見る 📊";
+}
+
+function nextQuestion() {
+  if (currentSession.currentIndex + 1 < currentSession.questions.length) {
+    currentSession.currentIndex++;
+    renderCurrentQuestion();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  } else {
+    finishSession();
+  }
+}
+
+function finishSession() {
+  stopTimer();
+  const total = currentSession.questions.length;
+  const correctCount = currentSession.results.filter(r => r.isCorrect).length;
+  const rate = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+
+  document.getElementById("res-score").textContent = `${correctCount} / ${total}`;
+  document.getElementById("res-rate").textContent = `${rate}%`;
+  const judgeEl = document.getElementById("res-judge");
+  if (rate >= 60) {
+    judgeEl.textContent = "合格基準クリア 🎉";
+    judgeEl.style.color = "var(--success)";
+  } else {
+    judgeEl.textContent = "要復習（60%未満）";
+    judgeEl.style.color = "var(--danger)";
+  }
+
+  const listEl = document.getElementById("res-detail-list");
+  listEl.innerHTML = "<h3>回答一覧</h3>";
+  currentSession.results.forEach((r, i) => {
+    const div = document.createElement("div");
+    div.className = "db-item";
+    div.innerHTML = `
+      <div style="font-weight:700; margin-bottom:4px;">
+        ${r.isCorrect ? "⭕" : "❌"} 第${i + 1}問 [${escapeHtml(r.question.examYear)} / ${escapeHtml(r.question.questionNo)}]
+      </div>
+      <div style="font-size:0.9rem; margin-bottom:6px;">${escapeHtml(r.question.question)}</div>
+      <div style="font-size:0.84rem; color:var(--text-muted);">正解：${escapeHtml(r.correctText)}</div>
+    `;
+    listEl.appendChild(div);
+  });
+
+  document.querySelectorAll(".view-section").forEach(sec => sec.classList.remove("active"));
+  document.getElementById("view-result").classList.add("active");
+}
+
+function exitQuiz() {
+  if (confirm("現在の演習を中断してダッシュボードに戻りますか？（回答済みの履歴は保存されています）")) {
+    switchView("dashboard");
+  }
+}
+
+function toggleReviewFlag() {
+  const q = currentSession.questions[currentSession.currentIndex];
+  appState.reviews[q.id] = document.getElementById("quiz-review-checkbox").checked;
+  saveState();
+}
+
+function saveCurrentMemo() {
+  const q = currentSession.questions[currentSession.currentIndex];
+  appState.memos[q.id] = document.getElementById("quiz-memo-input").value;
+  saveState();
+}
+
+function resetProgress() {
+  if (confirm("すべての学習履歴・要復習チェック・マイメモを削除して初期状態に戻しますか？")) {
+    appState.history = {};
+    appState.reviews = {};
+    appState.memos = {};
+    saveState();
+    updateDashboard();
+    renderDatabase();
+    alert("学習履歴をリセットしました。");
+  }
+}
+
+// 問題一覧・データベース画面描画
+function renderDatabase() {
+  const keyword = document.getElementById("db-search-input").value.trim().toLowerCase();
+  const catFilter = document.getElementById("db-filter-category").value;
+  const yearFilter = document.getElementById("db-filter-year").value;
+
+  const filtered = QUESTIONS.filter(q => {
+    if (catFilter !== "ALL" && q.category !== catFilter) return false;
+    if (yearFilter !== "ALL" && q.examYear !== yearFilter) return false;
+    if (!keyword) return true;
+
+    const inQuestion = q.question.toLowerCase().includes(keyword);
+    const inSource = q.source.toLowerCase().includes(keyword);
+    const inNo = q.questionNo.toLowerCase().includes(keyword);
+    const inTerms = (q.terms || []).some(t =>
+      t.term.toLowerCase().includes(keyword) || t.desc.toLowerCase().includes(keyword)
+    );
+    const inChoices = q.choices.some(c =>
+      c.text.toLowerCase().includes(keyword) || c.explanation.toLowerCase().includes(keyword)
+    );
+    return inQuestion || inSource || inNo || inTerms || inChoices;
+  });
+
+  const container = document.getElementById("db-list-container");
+  container.innerHTML = `<p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:12px;">該当件数：${filtered.length}件</p>`;
+
+  filtered.forEach(q => {
+    const correctChoice = q.choices.find(c => c.isCorrect);
+    const termsHtml = (q.terms || []).map(t =>
+      `<div class="term-item"><strong>・${escapeHtml(t.term)}：</strong>${escapeHtml(t.desc)}</div>`
+    ).join("");
+
+    const item = document.createElement("div");
+    item.className = "db-item";
+    item.innerHTML = `
+      <div class="db-item-header">
+        <span class="category-tag">${escapeHtml(q.category)}</span>
+        <span style="font-size:0.82rem; color:var(--text-muted);">ID: ${escapeHtml(q.id)}</span>
+      </div>
+      <div style="font-weight:700; margin-bottom:8px;">${escapeHtml(q.question)}</div>
+      <div class="question-meta-bar">
+        <span class="meta-badge-year">掲載年度：${escapeHtml(q.examYear)}</span>
+        <span class="meta-badge-no">問題番号：${escapeHtml(q.questionNo)}</span>
+      </div>
+      <div style="font-size:0.9rem; margin-bottom:8px; color:var(--success); font-weight:700;">
+        正解：${escapeHtml(correctChoice ? correctChoice.text : "")}
+      </div>
+      <div style="font-size:0.86rem; margin-bottom:8px;">
+        <strong>📚 出典：</strong>${escapeHtml(q.source)}
+      </div>
+      <div style="font-size:0.86rem; background:var(--bg-card); padding:10px; border-radius:6px; border:1px solid var(--border-color);">
+        <div style="font-weight:700; margin-bottom:4px;">💡 重要用語の補足解説</div>
+        ${termsHtml}
+      </div>
+    `;
+    container.appendChild(item);
+  });
+}
+
+// HTMLエスケープ
+function escapeHtml(str) {
+  if (!str) return "";
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+// キーボードショートカット
+document.addEventListener("keydown", (e) => {
+  const quizView = document.getElementById("view-quiz");
+  if (!quizView.classList.contains("active")) return;
+  if (document.activeElement.tagName === "TEXTAREA" || document.activeElement.tagName === "INPUT") return;
+
+  if (!currentSession.answered && ["1", "2", "3", "4"].includes(e.key)) {
+    const idx = parseInt(e.key, 10) - 1;
+    if (idx < currentSession.shuffledChoices.length) {
+      selectAnswer(idx);
+    }
+  } else if (currentSession.answered && e.key === "Enter") {
+    e.preventDefault();
+    nextQuestion();
+  }
+});
+
+// 起動
+initApp();
+</script>
+</body>
+</html>
